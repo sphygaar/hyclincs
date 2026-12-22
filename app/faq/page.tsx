@@ -30,7 +30,7 @@ function FaqPage() {
   return <div className="bg-[var(--color-action-secondary-hover-bg,white)] content-stretch flex flex-col items-start relative w-full" data-node-id="511:73" data-name="FAQ page">
       <div className="relative w-full shrink-0 shrink-0" style={{
       backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1441 374' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(6.5 -27.063 -104.27 -9.8288 656 270.63)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>\")"
-    }}><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col items-start pb-[77px] pt-[37px] px-[96px]" data-node-id="511:74" data-name="Header">
+    }}><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col items-start pb-[91px] pt-[23px] px-[96px]" data-node-id="511:74" data-name="Header">
         <div className="content-stretch flex flex-col items-center relative shrink-0 w-full" data-node-id="511:103" data-name="Container:margin">
           <NavPill />
         </div>

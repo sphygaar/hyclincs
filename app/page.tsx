@@ -105,7 +105,7 @@ function FormTextField({
 }
 function Homepage() {
   return <div className="content-stretch flex flex-col items-end relative w-full" data-node-id="554:10779" data-name="homepage">
-      <div className="relative w-full shrink-0 mb-[-1px] overflow-clip shrink-0"><img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img01FreeAiVisibilityAudit} /><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col min-h-[max(762px,100svh)] items-center py-[24px]" data-node-id="554:10780" data-name="01 · Free AI visibility audit">
+      <div className="relative w-full shrink-0 mb-[-1px] overflow-clip shrink-0"><img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={img01FreeAiVisibilityAudit} /><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col min-h-[max(762px,100svh)] items-center pb-[25px] pt-[23px]" data-node-id="554:10780" data-name="01 · Free AI visibility audit">
         
         <div className="content-stretch flex flex-col flex-1 gap-[55px] items-center relative shrink-0 w-[1160px]" data-node-id="554:10781">
           <NavPill />

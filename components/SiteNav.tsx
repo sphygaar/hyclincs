@@ -34,7 +34,7 @@ export function NavPill() {
       {links.map((l) => (
         <Link key={l.href} href={l.href} className={cls(l.href)}>{l.label}</Link>
       ))}
-      <Link href="/contact" className={`flex h-[48px] min-w-[112px] items-center justify-center rounded-full border px-[24px] font-inter text-[15px] font-medium text-white ${isActive(path, "/contact") ? "border-black bg-black" : "border-[#c1d5cc]"}`}>
+      <Link href="/contact" className={`flex h-[48px] min-w-[112px] items-center justify-center rounded-full border px-[24px] font-inter text-[15px] font-medium text-white ${(isActive(path, "/contact") || isActive(path, "/book-a-call")) ? "border-black bg-black" : "border-[#c1d5cc]"}`}>
         Get in touch
       </Link>
       <Link href="/free-audit" className={`flex h-[48px] min-w-[112px] items-center justify-center rounded-full px-[24px] font-inter text-[15px] font-medium ${isActive(path, "/free-audit") ? "bg-[#0f1a16] text-white" : "bg-white text-[#0f1a16]"}`}>

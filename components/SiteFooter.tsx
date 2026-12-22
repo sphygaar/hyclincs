@@ -10,8 +10,8 @@ const cols = [
 export default function SiteFooter() {
   return (
     <footer className="w-full bg-[#0f1a16] text-white">
-      <div className="mx-auto w-full max-w-[1441px] px-[76px] pb-[30px] pt-[64px]">
-        <div className="grid grid-cols-[363px_197px_356px_1fr]">
+      <div className="mx-auto w-full max-w-[1249px] pb-[30px] pt-[64px]">
+        <div className="grid grid-cols-[343px_197px_356px_1fr]">
           <div>
             <Logo />
             <p className="mt-[8px] font-inter text-[16px] text-[#c1d5cc]">Good care deserves to be found.</p>
