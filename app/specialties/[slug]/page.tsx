@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import ServiceFaq from "@/components/ServiceFaq";
+import type faqData from "@/lib/service-faqs.json";
 import { Icon } from "@/components/Icons";
 import { specialties } from "@/lib/specialties";
 export function generateStaticParams() {
@@ -99,6 +101,8 @@ export default async function SpecialtyPage({
           </div>
         </div>
       </section>
+
+      <ServiceFaq slug={s.slug as keyof typeof faqData} />
 
       <section className="mx-auto w-full max-w-[1249px] pb-[60px]">
         <div className="flex items-center justify-between rounded-[14px] bg-gradient-to-r from-[#5fa08a] to-[#3d7a5e] px-[32px] py-[30px] text-white">

@@ -65,7 +65,7 @@ export default function Page() {
                 </div>
               </Link>
             </div>
-            <div className="bg-[#f7f9f7] border border-[#dee7e0] border-solid content-stretch drop-shadow-[0px_5px_8px_#1c47330a] flex flex-col h-full items-start min-h-[229px] px-[23px] py-[21px] relative rounded-[19px] shrink-0">
+            <div className="bg-[#f7f9f7] border border-[#dee7e0] border-solid content-stretch drop-shadow-[0px_5px_8px_#1c47330a] flex flex-col h-full items-start min-h-[229px] px-[23px] py-[21px] relative rounded-[19px] shrink-0 max-lg:w-full">
               <div className="bg-[#fcfdfc] border border-[#d4e1d8] border-solid relative rounded-[10px] shrink-0 size-[38px]">
                 <div className="absolute left-[5.75px] size-[24px] top-[6px]">
                   <Icon name="mail" className="absolute inset-0 block size-full text-[#2f6e59]" />
@@ -109,7 +109,7 @@ export default function Page() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#f7f9f7] border border-[#dee7e0] border-solid content-stretch drop-shadow-[0px_5px_8px_#1c47330a] flex flex-col h-full items-start min-h-[229px] px-[23px] py-[21px] relative rounded-[19px] shrink-0">
+            <div className="bg-[#f7f9f7] border border-[#dee7e0] border-solid content-stretch drop-shadow-[0px_5px_8px_#1c47330a] flex flex-col h-full items-start min-h-[229px] px-[23px] py-[21px] relative rounded-[19px] shrink-0 max-lg:w-full">
               <div className="bg-[#fcfdfc] border border-[#d4e1d8] border-solid relative rounded-[10px] shrink-0 size-[38px]">
                 <div className="absolute left-[5.25px] size-[26px] top-[5px]">
                   <Icon name="fb" className="absolute inset-0 block size-full text-[#2f6e59]" />

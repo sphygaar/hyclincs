@@ -6,19 +6,19 @@
   },
   {
    "q": "What makes a treatment page relevant to local dental searches?",
-   "a": null
+   "a": "A useful treatment page clearly explains the procedure, uses language patients are likely to search for and includes relevant location and practice information. We also review its title, headings and links to related pages."
   },
   {
    "q": "Can you optimise pages for specific procedures rather than just general dentistry?",
-   "a": null
+   "a": "Yes. Pages can be prioritised around individual services such as dental implants, root canal treatment, teeth whitening or orthodontics, depending on what your practice offers."
   },
   {
    "q": "What happens if Google cannot properly discover some of my website pages?",
-   "a": null
+   "a": "We review technical factors such as crawlability and indexability to identify pages that search engines may have difficulty accessing or understanding. We then prioritise relevant issues for improvement."
   },
   {
    "q": "How do you identify which website pages need SEO improvements first?",
-   "a": null
+   "a": "We consider their current search visibility, relevance to your priority treatments and potential technical or content issues. This helps us focus on pages that are most important to your practice."
   }
  ],
  "google-business-profile-management": [
@@ -28,19 +28,19 @@
   },
   {
    "q": "Why are business categories important for a dental practice?",
-   "a": null
+   "a": "Categories help Google understand what your business offers. Selecting relevant categories gives your profile a clearer connection to the dental services patients may be looking for."
   },
   {
    "q": "Can you help organise the services displayed on my Google Business Profile?",
-   "a": null
+   "a": "Yes. We review the services listed on your profile and organise relevant information so patients can better understand the dental care your practice provides."
   },
   {
    "q": "What kind of photographs should a dental practice feature on its Google profile?",
-   "a": null
+   "a": "Useful photographs can include your reception area, treatment rooms, facilities, exterior, equipment and team. These images help prospective patients become familiar with the practice before visiting."
   },
   {
    "q": "What should happen when my practice changes its opening hours or contact details?",
-   "a": null
+   "a": "Your Google Business Profile should be updated to reflect the latest information. We review priority profile details when changes occur so patients are less likely to encounter outdated information."
   }
  ],
  "website-design-development": [
@@ -50,63 +50,41 @@
   },
   {
    "q": "What website elements are particularly important for mobile users?",
-   "a": null
+   "a": "Readable text, simple navigation, clearly visible contact details and easy-to-use appointment options are important. We review mobile layouts to make sure visitors can access essential information without unnecessary effort."
   },
   {
    "q": "How can a dental website make it easier for patients to contact the practice?",
-   "a": null
+   "a": "Contact options should be easy to locate throughout the website. Depending on the agreed requirements, these may include enquiry forms, telephone links, contact details and appointment-booking options."
   },
   {
    "q": "What information should a dental practice include on its treatment pages?",
-   "a": null
+   "a": "Treatment pages should explain the service in accessible language, describe relevant aspects of the procedure and help visitors understand what the practice offers. Information should reflect the actual treatments and approach of the clinic."
   },
   {
    "q": "What do you check before a redesigned website goes live?",
-   "a": null
+   "a": "We review mobile layouts, navigation links, page structure and enquiry or appointment paths. This helps identify issues that could prevent visitors from finding information or contacting the practice."
   }
  ],
  "ai-search-visibility": [
   {
-   "q": "{`What kind of patient questions should a dental practice's online content address for AI search?`}",
+   "q": "What kind of patient questions should a dental practice's online content address for AI search?",
    "a": "Content can address specific questions about treatments, procedures, symptoms, locations and specialist services. For example, patients may ask about dental implant options or where to find a particular dental specialist."
   },
   {
    "q": "Why does consistency in practice information matter for AI search?",
-   "a": null
+   "a": "When your website and public listings communicate consistent details about your treatments, location and practice, AI systems have clearer information to interpret when generating responses."
   },
   {
    "q": "Can my practice appear in AI-generated answers even if patients don’t search for it by name?",
-   "a": null
+   "a": "Yes. AI platforms may mention your practice when patients ask about specific treatments, dental specialists or services available in their area."
   },
   {
    "q": "Can AI platforms misunderstand or leave out information about my dental practice?",
-   "a": null
+   "a": "Yes. AI-generated responses can vary and may omit or misinterpret information. Reviewing your public-facing content helps identify details that may need clarification or correction."
   },
   {
    "q": "How do you decide which website content needs to be improved for AI search?",
-   "a": null
-  }
- ],
- "social-media-management": [
-  {
-   "q": "What types of content can help introduce a dental practice to prospective patients?",
-   "a": "Content can include introductions to your dentists and team, photographs of the practice, treatment explainers, useful dental-care information and reminders related to routine check-ups."
-  },
-  {
-   "q": "{`How can social media content communicate a dentist's expertise without becoming overly technical?`}",
-   "a": null
-  },
-  {
-   "q": "Do I need to provide all the photographs and videos for my social media content?",
-   "a": null
-  },
-  {
-   "q": "How can a dental practice feature its team and facilities while maintaining patient privacy?",
-   "a": null
-  },
-  {
-   "q": "Which social media engagement indicators are useful beyond follower count?",
-   "a": null
+   "a": "We review representative patient questions and examine how clearly your website and public listings communicate relevant treatments, locations and practice details. The findings help identify information gaps and content that may need improvement."
   }
  ],
  "local-listings-visibility": [
@@ -116,19 +94,41 @@
   },
   {
    "q": "What happens if my practice appears under different names or addresses online?",
-   "a": null
+   "a": "Conflicting details can confuse people trying to contact or visit your practice. We identify inconsistencies across relevant listings and update information where access allows."
   },
   {
    "q": "How do you identify which online directories are relevant to my practice?",
-   "a": null
+   "a": "We look for directories and local platforms where patients may search for dental services or verify practice information. The focus is on relevant listings rather than adding your practice to every available directory."
   },
   {
-   "q": "{` What if I cannot access or claim an existing directory listing?`}",
-   "a": null
+   "q": "What if I cannot access or claim an existing directory listing?",
+   "a": "We flag ownership or access issues that require your input. Once the necessary access is available, the relevant listing details can be reviewed and corrected."
   },
   {
    "q": "What makes a local website or directory useful for building links to a dental practice?",
-   "a": null
+   "a": "A useful local link comes from a relevant directory, community organisation or local website that provides meaningful information about your practice. We identify suitable opportunities rather than focusing only on the number of links."
+  }
+ ],
+ "social-media-management": [
+  {
+   "q": "What types of content can help introduce a dental practice to prospective patients?",
+   "a": "Content can include introductions to your dentists and team, photographs of the practice, treatment explainers, useful dental-care information and reminders related to routine check-ups."
+  },
+  {
+   "q": "How can social media content communicate a dentist's expertise without becoming overly technical?",
+   "a": "Complex treatments can be explained through simple language, short educational videos, visual examples and frequently asked treatment questions. The aim is to make information approachable without losing accuracy."
+  },
+  {
+   "q": "Do I need to provide all the photographs and videos for my social media content?",
+   "a": "No. Our creative team develops content using a combination of AI-generated visuals and original photographs and videos shared by your practice. You’re welcome to share updates, ideas and services you’d like us to highlight."
+  },
+  {
+   "q": "How can a dental practice feature its team and facilities while maintaining patient privacy?",
+   "a": "Content can focus on staff introductions, facilities, equipment and general practice activities. Any identifiable patient images, videos or testimonials should only be used with appropriate permission and consent."
+  },
+  {
+   "q": "Which social media engagement indicators are useful beyond follower count?",
+   "a": "Post reach helps show how many people see your content, while saves can indicate that people find it useful. Follower growth provides another indicator of how your practice's social audience is developing."
   }
  ],
  "monthly-performance-reports": [
@@ -138,19 +138,159 @@
   },
   {
    "q": "How do you assess whether changes in search rankings are meaningful?",
-   "a": null
+   "a": "We review ranking movement across selected local searches and compare it with previous reporting periods. Looking at several priority searches provides more context than relying on one ranking position."
   },
   {
    "q": "How can competitor comparisons help a dental practice make marketing decisions?",
-   "a": null
+   "a": "Competitor comparisons can highlight differences in online visibility and identify areas where other local practices appear more prominently. These observations can help determine which treatments or website pages need further attention."
   },
   {
    "q": "Why should website activity and social media performance be considered together?",
-   "a": null
+   "a": "Search visibility, website activity and social engagement offer different perspectives on how people encounter your practice online. Reviewing them together gives a broader picture than looking at any one channel in isolation."
   },
   {
    "q": "How can a practice use its monthly report to decide what to improve next?",
-   "a": null
+   "a": "The report can help identify areas with limited visibility, pages that need attention, inconsistent performance or opportunities to improve content. These findings can then inform the priorities for the next reporting period."
+  }
+ ],
+ "orthodontic-digital-marketing": [
+  {
+   "q": "How can marketing address the different needs of parents and adult orthodontic patients?",
+   "a": "Parents often look for information about early orthodontic treatment, their child's comfort and the experience of the orthodontist. Adults may be more interested in discreet treatment options, convenience and lifestyle considerations. We shape content around these different priorities so both audiences can find information relevant to them."
+  },
+  {
+   "q": "Can you help promote clear aligners separately from traditional braces?",
+   "a": "Yes. We can develop dedicated content around clear aligners, ceramic braces, traditional braces and other orthodontic options offered by your practice. This allows each treatment to be communicated with its own benefits, considerations and intended audience."
+  },
+  {
+   "q": "How can online content help patients understand the orthodontic treatment journey?",
+   "a": "Content can explain different stages of treatment, from the initial consultation and assessment to active treatment and retention. This gives prospective patients a clearer understanding of what choosing orthodontic care may involve."
+  },
+  {
+   "q": "How can an orthodontist communicate the difference between their treatment approach and that of another practice?",
+   "a": "Your content can highlight your clinical interests, treatment philosophy, experience, technologies and the types of cases you handle. Presenting these details clearly helps prospective patients understand what distinguishes your practice."
+  },
+  {
+   "q": "How can my website encourage more orthodontic consultation requests?",
+   "a": "We make it easier for prospective patients to take the next step by providing clear consultation details, addressing common booking questions and making appointment requests accessible across relevant treatment pages."
+  }
+ ],
+ "endodontist-marketing": [
+  {
+   "q": "How can an endodontic practice communicate the difference between routine dental care and specialist root canal treatment?",
+   "a": "We can create educational content explaining the role of an endodontist, the conditions they treat and when a patient may benefit from specialist care. This helps people understand why they may be referred to an endodontic practice."
+  },
+  {
+   "q": "Can you create separate content for different types of root canal procedures?",
+   "a": "Yes. Content can be developed around root canal treatment, retreatment, endodontic surgery and other procedures offered by your practice. Each page or content topic can address the specific concerns associated with that treatment."
+  },
+  {
+   "q": "How can an endodontist address common misconceptions about root canal treatment online?",
+   "a": "Through educational posts, short videos and FAQs, we can address common concerns around pain, recovery and the need for treatment using clear, clinically reviewed information."
+  },
+  {
+   "q": "How can marketing help an endodontist communicate with both patients and referring dentists?",
+   "a": "We can develop content that addresses patient concerns while also communicating your specialist qualifications, areas of expertise, available procedures and referral information. This helps make your practice relevant to both audiences."
+  },
+  {
+   "q": "How can my website help patients prepare for their first endodontic appointment?",
+   "a": "We can include practical information about referral requirements, documents to bring, existing X-rays, appointment procedures and how to reach your practice."
+  }
+ ],
+ "periodontist-marketing": [
+  {
+   "q": "How can a periodontist explain the difference between general gum care and specialist periodontal treatment?",
+   "a": "We can create educational content explaining what routine gum care involves, when a general dentist may recommend a specialist and the role a periodontist plays in a patient's treatment."
+  },
+  {
+   "q": "Can you create educational content around different stages of gum disease?",
+   "a": "Yes. Content can explain gingivitis, periodontitis and the potential progression of gum disease in accessible language. This helps patients better understand why early assessment and appropriate professional care matter."
+  },
+  {
+   "q": "Can you help showcase my expertise in gum grafting and periodontal surgery?",
+   "a": "Yes. We can develop dedicated content explaining the purpose of procedures such as gum grafting, periodontal surgery and other specialist treatments, while highlighting your clinical expertise and approach to patient care."
+  },
+  {
+   "q": "How can a periodontist communicate the connection between gum health and dental implants?",
+   "a": "Content can explain the importance of healthy gum tissue and supporting bone structures in implant-related care. It can also introduce the periodontal considerations involved in implant assessment and maintenance."
+  },
+  {
+   "q": "What type of content can help patients understand the importance of ongoing periodontal maintenance?",
+   "a": "We can create content explaining why ongoing periodontal care may be recommended after treatment, what maintenance appointments involve and how patients can support their gum health between visits."
+  }
+ ],
+ "oral-surgeon-marketing": [
+  {
+   "q": "How can an oral surgery practice explain the difference between a general dentist and an oral surgeon?",
+   "a": "We can develop content introducing the specialist training and procedures associated with oral surgery. This helps patients understand the types of cases that may require an oral surgeon rather than routine dental treatment."
+  },
+  {
+   "q": "Can you create separate content for planned oral surgery and urgent surgical concerns?",
+   "a": "Yes. Your website and social content can address planned procedures such as wisdom tooth removal and dental implant surgery, alongside information about situations that may require prompt professional assessment."
+  },
+  {
+   "q": "How can an oral surgeon communicate information about procedures without overwhelming patients?",
+   "a": "We can structure treatment information into clear sections covering why a procedure may be recommended, what it generally involves and what patients may need to discuss with their surgeon. This keeps the information accessible while leaving individual clinical advice to the consultation."
+  },
+  {
+   "q": "How can a practice showcase its surgical facilities and technology online?",
+   "a": "Content can introduce the treatment environment, relevant equipment, surgical facilities and the professionals involved in patient care. This gives prospective patients a better understanding of the setting in which their treatment may take place."
+  },
+  {
+   "q": "What information is useful for dentists considering referring a patient to an oral surgeon?",
+   "a": "Referring dentists may need to understand the procedures undertaken, the surgeon's areas of expertise, referral requirements and how to contact the practice. We can help present this information in a clear and accessible format."
+  }
+ ],
+ "pediatric-dentist-marketing": [
+  {
+   "q": "How can a pediatric dental practice communicate its approach to treating children of different ages?",
+   "a": "Content can address the different needs of toddlers, young children, school-age children and teenagers. This helps parents understand how the practice approaches dental care at different stages of childhood."
+  },
+  {
+   "q": "Can you create content that helps parents prepare children for their first dental appointment?",
+   "a": "Yes. We can develop child-friendly educational content explaining what happens during an initial visit, how parents can prepare their children and what they may expect when they arrive at the practice."
+  },
+  {
+   "q": "How can a pediatric dental practice highlight its approach to managing dental anxiety in children?",
+   "a": "We can create content showcasing how your team supports nervous children through gentle communication, familiarization techniques and a child-friendly environment, based on the approach followed at your practice."
+  },
+  {
+   "q": "Can the content address preventive dental care for babies and young children?",
+   "a": "Yes. Topics can include early oral hygiene, brushing routines, fluoride guidance, dietary habits and the importance of age-appropriate dental assessments. Clinical content should be reviewed by the practice before publication."
+  },
+  {
+   "q": "How can a pediatric dental practice communicate with parents about dental care for children with additional needs?",
+   "a": "Content can explain the practice's approach, available facilities and relevant experience in supporting children with different care requirements. Any specific accommodations or services should be described accurately based on what the practice provides."
+  }
+ ],
+ "home": [
+  {
+   "q": "What is HyClinics?",
+   "a": "A one-stop dental marketing partner. We help nearby patients find your practice on Google, Maps and AI, and we run your social media."
+  },
+  {
+   "q": "How do patients find a dentist today?",
+   "a": "Most search “dentist near me” on Google, Google Maps or AI tools like ChatGPT. We make sure your practice shows up."
+  },
+  {
+   "q": "What’s included in the free audit?",
+   "a": "A review of how your practice appears on Google Search, Maps and AI, compared with local competitors. You get it in three business days, with no obligation."
+  },
+  {
+   "q": "What happens in the first month?",
+   "a": "We set up your Google profile, listings, website and first social posts, then share a starting-point report."
+  },
+  {
+   "q": "Do I need a new website?",
+   "a": "No. We can improve your current site or build one if you need it."
+  },
+  {
+   "q": "Will anything go live without my approval?",
+   "a": "Never. You approve every post and page first. Once you approve a post, it is published automatically to your Instagram and Facebook pages."
+  },
+  {
+   "q": "How much of my time will this take?",
+   "a": "A 30-minute brief call to start, then a few minutes a month to approve content."
   }
  ]
 }
