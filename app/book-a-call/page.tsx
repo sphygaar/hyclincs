@@ -2,123 +2,456 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import SiteNav from "@/components/SiteNav";
-import SiteFooter from "@/components/SiteFooter";
+import { NavPill } from "@/components/SiteNav";
 import Modal from "@/components/Modal";
 
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-// December 2026 starts on a Tuesday. Sample availability for the booking preview.
-const AVAILABLE = new Set([21, 22, 23, 24, 28, 29, 30, 31]);
-const SLOTS = ["6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"];
-const weekday = (d: number) => ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"][(d - 1) % 7];
-const weekdayFull: Record<string, string> = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
-const endOf = (t: string) => { const i = SLOTS.indexOf(t); return i + 1 < SLOTS.length ? SLOTS[i + 1] : "9:30 PM"; };
+const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
+const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WD_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const AVAILABLE = [21, 22, 23, 24, 28, 29, 30, 31];
+const TIMES = ["6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"];
+const wdIndex = (day: number) => (((day - 21) % 7) + 7) % 7; // Dec 21, 2026 is a Monday
 
-const inputCls = "h-[38px] w-full rounded-[6px] border border-[#d6e2dc] bg-white px-[12px] font-inter text-[13px] text-[#0f1a16] placeholder:text-[#8fa399] focus:border-[#3d7a5e] focus:outline-none";
+function rangeOf(t: string) {
+  const [hm, ap] = t.split(" ");
+  const [h, m] = hm.split(":").map(Number);
+  const total = h * 60 + m + 30;
+  const eh = Math.floor(total / 60) % 12 || 12;
+  const em = total % 60;
+  return `${hm}–${eh}:${String(em).padStart(2, "0")} ${ap} IST`;
+}
+
+function Grid({ day, setDay }: { day: number; setDay: (d: number) => void }) {
+  const cells: (number | null)[] = [null, ...Array.from({ length: 31 }, (_, i) => i + 1)];
+  return (
+    <div className="grid w-full grid-cols-7 gap-x-[6px] gap-y-[6px]">
+      {WD.map((w) => (
+        <div key={w} className="flex flex-col items-center pb-[4px]">
+          <p className="font-inter text-[13px] font-bold leading-[19.5px] text-[#4a6358]">{w}</p>
+        </div>
+      ))}
+      {cells.map((d, i) => {
+        if (d === null) return <div key={`e${i}`} />;
+        const avail = AVAILABLE.includes(d);
+        const sel = d === day;
+        return (
+          <button
+            key={d}
+            type="button"
+            disabled={!avail}
+            onClick={() => setDay(d)}
+            className={`grid h-[41px] place-items-center rounded-[8px] font-inter text-[15px] leading-[22.5px] ${sel ? "bg-[#5eaf8e] font-bold text-white" : avail ? "cursor-pointer bg-[#e5f0e8] font-bold text-[#5eaf8e]" : "cursor-default font-normal text-[#82958a]"}`}
+          >
+            {d}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Slots({ day, slot, onPick, onContinue }: { day: number; slot: number | null; onPick: (i: number) => void; onContinue?: () => void }) {
+  return (
+    <div className="relative flex h-full w-[240px] shrink-0 flex-col items-start gap-[8px] border-l border-solid border-[#e4ede6] pl-[16px]">
+      <div className="flex h-[35px] w-[223px] flex-col items-start pb-[5px] pt-[9px]">
+        <p className="whitespace-nowrap font-manrope text-[18px] font-bold leading-[20.7px] tracking-[-0.72px] text-[#142b22]">{WD[wdIndex(day)]}, December {day}</p>
+      </div>
+      {TIMES.map((t, i) => (
+        <button
+          key={t}
+          type="button"
+          onClick={() => onPick(i)}
+          className={`flex min-h-[42px] w-[223px] cursor-pointer items-center justify-center rounded-[9px] border border-solid px-[16px] py-[9px] ${slot === i ? "border-transparent bg-[#5eaf8e]" : "border-[#bcd4c7] bg-white"}`}
+        >
+          <span className={`whitespace-nowrap font-inter text-[14px] font-bold leading-[16.8px] ${slot === i ? "text-white" : "text-[#5eaf8e]"}`}>{t}</span>
+        </button>
+      ))}
+      {onContinue && slot !== null && (
+        <button type="button" onClick={onContinue} className="flex min-h-[42px] w-[223px] cursor-pointer items-center justify-center rounded-[9px] border border-solid border-[#23342c] bg-[#0f1a16] px-[16px] py-[9px]">
+          <span className="whitespace-nowrap font-inter text-[14px] font-medium leading-[16.8px] text-white">Continue<svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="ml-[6px] inline-block align-[-2px]"><path d="M2 6.5h9M7 2.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function BookACall() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [day, setDay] = useState(21);
-  const [slot, setSlot] = useState<string | null>(null);
+  const [slot, setSlot] = useState<number | null>(null);
   const [done, setDone] = useState(false);
-  const wd = weekday(day);
-  const when = `${wd}, December ${day}`;
-  const range = slot ? `${slot.replace(" PM", "")}–${endOf(slot)} IST` : "";
-
-  const cells: (number | null)[] = [...Array(1).fill(null), ...Array.from({ length: 31 }, (_, i) => i + 1)];
-
+  const [f, setF] = useState({ first: "", last: "", email: "", phone: "", notes: "" });
+  const fullDate = `${WD[wdIndex(day)]}, December ${day}, 2026`;
+  const range = rangeOf(TIMES[slot ?? 0]);
+  const submit = () => {
+    const names = ["first", "last", "email"];
+    for (const n of names) {
+      const el = document.querySelector<HTMLInputElement>(`input[name="${n}"]`);
+      if (el && !el.checkValidity()) { el.reportValidity(); return; }
+    }
+    window.scrollTo(0, 0);
+    setDone(true);
+  };
   return (
-    <div className="w-full bg-white">
-      <div className="w-full bg-gradient-to-b from-[#8dbdaa] via-[#c4d9d4] to-white pb-[10px]">
-        <div className="mx-auto max-w-[1441px]"><SiteNav /></div>
-      </div>
-      <main className="mx-auto w-full max-w-[1249px] pb-[80px]">
-        <Link href="/contact" className="mb-[10px] block font-inter text-[12px] text-[#2f6e59]">← Get in touch</Link>
-        <div className="flex overflow-hidden rounded-[18px] border border-[#dbe7e1] bg-white shadow-[0_12px_40px_rgba(15,26,22,0.08)]">
-          <aside className="w-[300px] shrink-0 bg-gradient-to-b from-[#dcebe4] to-[#f2f7f4] p-[28px]">
-            <div className="flex h-[48px] w-[130px] items-center gap-[8px] rounded-[8px] bg-gradient-to-r from-[#6fae98] to-[#4f8d6b] px-[12px] font-manrope text-[15px] font-bold text-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/54a05553b49a26cd.svg" alt="" className="h-[18px] w-[22px]" />HyClinics
-            </div>
-            <h2 className="mt-[56px] font-manrope text-[26px] font-semibold tracking-[-0.02em] text-[#0f1a16]">Discovery call</h2>
-            <p className="mt-[6px] font-inter text-[13px] text-[#4c5f56]">30 minutes · Video call</p>
-            <p className="mt-[14px] font-inter text-[13px] leading-[20px] text-[#4c5f56]">Tell us about your dental practice, your goals, and where you’d like support.</p>
-            {step > 1 && slot && (
-              <div className="mt-[22px] font-inter text-[13px] font-semibold text-[#0f1a16]">
-                <p>{when}, 2026</p><p className="mt-[2px] font-normal text-[#4c5f56]">{range}</p>
-              </div>
-            )}
-            {step < 3 && (<div className="mt-[56px] font-inter text-[12px]"><p className="font-semibold text-[#0f1a16]">Time zone</p><p className="text-[#4c5f56]">India Standard Time (UTC+05:30)</p></div>)}
-          </aside>
-
-          <section className="min-h-[560px] flex-1 p-[32px]">
-            {step < 3 ? (
-              <>
-                <p className="font-inter text-[10px] font-bold uppercase tracking-[0.15em] text-[#2f6e59]">0{step} / 03</p>
-                <h1 className="mt-[4px] font-manrope text-[30px] font-semibold tracking-[-0.03em] text-[#0f1a16]">{step === 1 ? "Select a date and time" : "Review your selected time"}</h1>
-                <p className="mt-[4px] font-inter text-[13px] text-[#4c5f56]">{step === 1 ? "Sample availability for the booking preview." : "Continue with the selected 30-minute slot."}</p>
-                <div className="mt-[22px] flex gap-[36px]">
-                  <div className="w-[440px]">
-                    <div className="flex items-center justify-between font-inter text-[13px] font-semibold text-[#0f1a16]">
-                      <span className="flex h-[24px] w-[24px] items-center justify-center rounded-full border border-[#d6e2dc] text-[#9fb2a8]">‹</span>
-                      December 2026
-                      <span className="flex h-[24px] w-[24px] items-center justify-center rounded-full border border-[#d6e2dc] text-[#4c5f56]">›</span>
-                    </div>
-                    <div className="mt-[14px] grid grid-cols-7 gap-y-[8px] text-center font-inter text-[12px] text-[#6a7d73]">
-                      {days.map((d) => (<span key={d}>{d}</span>))}
-                      {cells.map((c, i) => c === null ? <span key={i} /> : (
-                        <button key={i} type="button" disabled={!AVAILABLE.has(c)} onClick={() => { setDay(c); setSlot(null); setStep(1); }}
-                          className={`mx-auto flex h-[34px] w-[48px] items-center justify-center rounded-[6px] ${c === day ? "bg-[#4f9a77] font-semibold text-white" : AVAILABLE.has(c) ? "bg-[#e3f0e9] text-[#2f6e59] hover:bg-[#cfe6da]" : "text-[#9fb2a8]"}`}>{c}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="w-[170px]">
-                    <p className="font-inter text-[13px] font-semibold text-[#0f1a16]">{when}</p>
-                    <div className="mt-[10px] flex flex-col gap-[8px]">
-                      {SLOTS.map((t) => (
-                        <div key={t}>
-                          <button type="button" onClick={() => { setSlot(t); setStep(2); }}
-                            className={`h-[34px] w-full rounded-[6px] border font-inter text-[13px] font-semibold ${slot === t ? "border-[#4f9a77] bg-[#4f9a77] text-white" : "border-[#cfe0d8] text-[#2f6e59] hover:bg-[#e3f0e9]"}`}>{t}</button>
-                          {step === 2 && slot === t && (
-                            <button type="button" onClick={() => setStep(3)} className="mt-[8px] h-[34px] w-full rounded-[6px] bg-[#0f1a16] font-inter text-[13px] font-semibold text-white">Continue →</button>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <form onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
-                <p className="font-inter text-[10px] font-bold uppercase tracking-[0.15em] text-[#2f6e59]">03 / 03</p>
-                <h1 className="mt-[4px] font-manrope text-[30px] font-semibold tracking-[-0.03em] text-[#0f1a16]">Enter your details</h1>
-                <p className="mt-[4px] font-inter text-[13px] text-[#4c5f56]">Tell us who will be joining the call.</p>
-                <div className="mt-[22px] grid grid-cols-2 gap-[16px]">
-                  <label><span className="mb-[4px] block font-inter text-[12px] font-semibold text-[#2f4a3e]">First name *</span><input required className={inputCls} placeholder="First name" /></label>
-                  <label><span className="mb-[4px] block font-inter text-[12px] font-semibold text-[#2f4a3e]">Last name *</span><input required className={inputCls} placeholder="Last name" /></label>
-                  <label><span className="mb-[4px] block font-inter text-[12px] font-semibold text-[#2f4a3e]">Work email *</span><input required type="email" className={inputCls} placeholder="you@yourpractice.co.us" /></label>
-                  <label><span className="mb-[4px] block font-inter text-[12px] font-semibold text-[#2f4a3e]">Phone</span><input type="tel" className={inputCls} placeholder="Phone number" /></label>
-                  <label className="col-span-2"><span className="mb-[4px] block font-inter text-[12px] font-semibold text-[#2f4a3e]">Additional information</span><textarea rows={4} className={`${inputCls} h-[96px] py-[10px]`} placeholder="Anything you’d like us to know before the call?" /></label>
-                </div>
-                <div className="mt-[18px] flex items-center justify-between">
-                  <button type="button" onClick={() => setStep(1)} className="h-[36px] rounded-full border border-[#cfe0d8] px-[16px] font-inter text-[12px] font-semibold text-[#2f4a3e]">← Change time</button>
-                  <div className="flex items-center gap-[14px]">
-                    <span className="font-inter text-[11px] text-[#6a7d73]">Booking preview · sample availability</span>
-                    <button type="submit" className="h-[36px] rounded-full bg-[#0f1a16] px-[18px] font-inter text-[12px] font-semibold text-white">Schedule meeting</button>
-                  </div>
-                </div>
-              </form>
-            )}
-          </section>
+    <>
+      {step === 1 && (
+<div className="bg-white content-stretch flex flex-col items-start relative min-h-[902px] w-full">
+      <div className="content-stretch flex flex-col items-start pt-[21px] px-[96px] relative shrink-0 w-full" style={{
+    backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1441 140' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(6.5 -10.131 -104.27 -3.6792 656 101.31)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>\")"
+  }}>
+        <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
+          <NavPill />
         </div>
-      </main>
-      <SiteFooter />
-      {done && (
-        <Modal variant="booking" title="Congratulations!" subtitle="Your meeting is scheduled."
-          detail={{ title: `Discovery call · ${weekdayFull[wd]}, December ${day}, 2026`, sub: `${range} · Video call` }}
-          note="Check your email for the meeting link and any updates before your call." onClose={() => { setDone(false); router.push("/"); }} />
-      )}
+        <div className="content-stretch flex flex-col h-[57px] items-start pb-[19px] pt-[18px] relative shrink-0 w-[1249px] self-center">
+          <Link href="/contact" className="[word-break:break-word] block cursor-pointer font-inter font-bold leading-[0] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap"><p className="leading-[20px]"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="mr-[6px] inline-block align-[-2px]"><path d="M11 6.5H2M6 2.5l-4 4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>Get in touch</p></Link>
+        </div>
+      </div>
+      <div className="bg-white content-stretch flex flex-col items-center pb-[55px] pt-[23px] relative shrink-0 w-full">
+        <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#d8e7db] border-solid content-stretch flex h-[673px] items-start min-h-[673px] overflow-clip relative rounded-[var(--radius-card,20px)] shadow-[0px_13px_34px_0px_#18402e12] shrink-0 w-[1249px]">
+          <div className="border-[#dce8df] border-r border-solid content-stretch flex flex-col h-full items-start p-[26px] relative shrink-0 w-[310px]" style={{
+        backgroundImage: "linear-gradient(159.11001455668213deg, rgb(248, 251, 248) 6.1733%, rgb(225, 238, 229) 93.827%)"
+      }}>
+            <div className="content-stretch flex h-[94px] items-center px-[20px] py-[15px] relative rounded-[12px] shrink-0 w-full" style={{
+          backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 257 94' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(19.046 6.0855 -19.251 11.265 66.544 33.145)'><stop stop-color='rgba(51,120,92,1)' offset='0'/><stop stop-color='rgba(77,138,112,1)' offset='0.18468'/><stop stop-color='rgba(103,155,133,1)' offset='0.36936'/><stop stop-color='rgba(154,190,173,1)' offset='0.73872'/><stop stop-color='rgba(114,164,136,1)' offset='1'/></radialGradient></defs></svg>\")"
+        }}>
+              <div className="content-stretch flex items-start py-[8px] relative shrink-0 w-[160px]">
+                <div className="h-[28.24px] mr-[-75px] relative shrink-0 w-[124px]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgHyClinicsHome} />
+                </div>
+                <p className="[word-break:break-word] font-manrope font-bold leading-[normal] relative shrink-0 text-[20px] text-[color:var(--hyclinics-white,white)] whitespace-nowrap">
+                  HyClinics
+                </p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[58px] items-start pt-[23px] relative shrink-0 w-[257px]">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[34.5px] relative shrink-0 text-[#142b22] text-[30px] tracking-[-1.2px] whitespace-nowrap">
+                Discovery call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[31px] items-start pt-[var(--spacing-2,8px)] relative shrink-0 w-[257px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
+                30 minutes · Video call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] w-[257px]">
+                Tell us about your dental practice, your goals, and where you’d like support.
+              </p>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-[871_0_0] flex-col h-full items-start min-w-px px-[33px] py-[26px] relative">
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#22503e] text-[12px] tracking-[1.5px] uppercase whitespace-nowrap">
+                01 / 03
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[47px] items-start pt-[7px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[39.1px] relative shrink-0 text-[#142b22] text-[34px] tracking-[-1.36px] whitespace-nowrap">
+                Select a date and time
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[30px] items-start pt-[7px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
+                Sample availability for the booking preview.
+              </p>
+            </div>
+            <div className="content-stretch flex gap-[30px] h-[388.5px] items-start pt-[18px] relative shrink-0 w-full">
+              <div className="content-stretch flex flex-[601_0_0] flex-col h-full items-start min-w-px relative">
+                <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
+                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                    <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[#255948] text-[22px] w-[8px]">
+                      ‹
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start relative shrink-0">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[24px] not-italic relative shrink-0 text-[#142b22] text-[16px] whitespace-nowrap">
+                      December 2026
+                    </p>
+                  </div>
+                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                    <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[22px] text-[color:var(--seafoam,#5eaf8e)] w-[8px]">
+                      ›
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+                  <Grid day={day} setDay={setDay} />
+                </div>
+                <div className="content-stretch flex flex-col h-[62px] items-start pt-[20px] relative shrink-0 w-[601px]">
+                  <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4a6358] text-[0px] whitespace-nowrap">
+                    <p className="leading-[21px] mb-0 text-[14px]">Time zone</p>
+                    <p className="font-inter font-normal leading-[21px] text-[14px]">India Standard Time (UTC+05:30)</p>
+                  </div>
+                </div>
+              </div>
+              <Slots day={day} slot={null} onPick={(i) => { setSlot(i); setStep(2); }} />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+      )}
+      {step === 2 && (
+<div className="bg-white content-stretch flex flex-col items-start relative min-h-[902px] w-full">
+      <div className="content-stretch flex flex-col items-start pt-[21px] px-[96px] relative shrink-0 w-full" style={{
+    backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1441 140' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(6.5 -10.131 -104.27 -3.6792 656 101.31)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>\")"
+  }}>
+        <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
+          <NavPill />
+        </div>
+        <div className="content-stretch flex flex-col h-[57px] items-start pb-[19px] pt-[18px] relative shrink-0 w-[1249px] self-center">
+          <Link href="/contact" className="[word-break:break-word] block cursor-pointer font-inter font-bold leading-[0] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap"><p className="leading-[20px]"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="mr-[6px] inline-block align-[-2px]"><path d="M11 6.5H2M6 2.5l-4 4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>Get in touch</p></Link>
+        </div>
+      </div>
+      <div className="bg-white content-stretch flex flex-col items-center pb-[55px] pt-[23px] relative shrink-0 w-full">
+        <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#d8e7db] border-solid content-stretch flex h-[673px] items-start min-h-[673px] overflow-clip relative rounded-[var(--radius-card,20px)] shadow-[0px_13px_34px_0px_#18402e12] shrink-0 w-[1249px]">
+          <div className="border-[#dce8df] border-r border-solid content-stretch flex flex-col h-full items-start p-[26px] relative shrink-0 w-[310px]" style={{
+        backgroundImage: "linear-gradient(159.11001455668213deg, rgb(248, 251, 248) 6.1733%, rgb(225, 238, 229) 93.827%)"
+      }}>
+            <div className="content-stretch flex h-[94px] items-center px-[20px] py-[15px] relative rounded-[12px] shrink-0 w-full" style={{
+          backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 257 94' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(19.046 6.0855 -19.251 11.265 66.544 33.145)'><stop stop-color='rgba(51,120,92,1)' offset='0'/><stop stop-color='rgba(77,138,112,1)' offset='0.18468'/><stop stop-color='rgba(103,155,133,1)' offset='0.36936'/><stop stop-color='rgba(154,190,173,1)' offset='0.73872'/><stop stop-color='rgba(114,164,136,1)' offset='1'/></radialGradient></defs></svg>\")"
+        }}>
+              <div className="content-stretch flex items-start py-[8px] relative shrink-0 w-[160px]">
+                <div className="h-[28.24px] mr-[-75px] relative shrink-0 w-[124px]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgHyClinicsHome} />
+                </div>
+                <p className="[word-break:break-word] font-manrope font-bold leading-[normal] relative shrink-0 text-[20px] text-[color:var(--hyclinics-white,white)] whitespace-nowrap">
+                  HyClinics
+                </p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[58px] items-start pt-[23px] relative shrink-0 w-[257px]">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[34.5px] relative shrink-0 text-[#142b22] text-[30px] tracking-[-1.2px] whitespace-nowrap">
+                Discovery call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[31px] items-start pt-[var(--spacing-2,8px)] relative shrink-0 w-[257px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
+                30 minutes · Video call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] w-[257px]">
+                Tell us about your dental practice, your goals, and where you’d like support.
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
+              <div className="border-[#cddfd4] border-solid border-t content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+                <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4a6358] text-[0px] whitespace-nowrap">
+                  <p className="leading-[22.5px] mb-0 text-[15px]">{fullDate}</p>
+                  <p className="font-inter font-normal leading-[22.5px] text-[15px]">{range}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-[871_0_0] flex-col h-full items-start min-w-px px-[33px] py-[26px] relative">
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#22503e] text-[12px] tracking-[1.5px] uppercase whitespace-nowrap">
+                02 / 03
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[47px] items-start pt-[7px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[39.1px] relative shrink-0 text-[#142b22] text-[34px] tracking-[-1.36px] whitespace-nowrap">
+                Review your selected time
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[30px] items-start pt-[7px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
+                Continue with the selected 30-minute slot.
+              </p>
+            </div>
+            <div className="content-stretch flex gap-[30px] h-[402.688px] items-start pt-[18px] relative shrink-0 w-full">
+              <div className="content-stretch flex flex-[601_0_0] flex-col h-full items-start min-w-px relative">
+                <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
+                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                    <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[22px] text-[color:var(--seafoam,#5eaf8e)] w-[8px]">
+                      ‹
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start relative shrink-0">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[24px] not-italic relative shrink-0 text-[#142b22] text-[16px] whitespace-nowrap">
+                      December 2026
+                    </p>
+                  </div>
+                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                    <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[22px] text-[color:var(--seafoam,#5eaf8e)] w-[8px]">
+                      ›
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+                  <Grid day={day} setDay={(d) => { setDay(d); setSlot(null); setStep(1); }} />
+                </div>
+                <div className="content-stretch flex flex-col h-[62px] items-start pt-[20px] relative shrink-0 w-[601px]">
+                  <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4a6358] text-[0px] whitespace-nowrap">
+                    <p className="leading-[21px] mb-0 text-[14px]">Time zone</p>
+                    <p className="font-inter font-normal leading-[21px] text-[14px]">India Standard Time (UTC+05:30)</p>
+                  </div>
+                </div>
+              </div>
+              <Slots day={day} slot={slot} onPick={setSlot} onContinue={() => setStep(3)} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      )}
+      {step === 3 && (
+<div className="bg-[#fafcfa] content-stretch flex flex-col items-start relative size-full">
+      <div className="content-stretch flex flex-col items-start pt-[21px] px-[96px] relative shrink-0 w-full" style={{
+    backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1441 140' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(6.5 -10.131 -104.27 -3.6792 656 101.31)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>\")"
+  }}>
+        <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
+          <NavPill />
+        </div>
+        <div className="content-stretch flex flex-col h-[57px] items-start pb-[19px] pt-[18px] relative shrink-0 w-[1249px] self-center">
+          <Link href="/contact" className="[word-break:break-word] block cursor-pointer font-inter font-bold leading-[0] not-italic relative shrink-0 text-[13px] text-white whitespace-nowrap"><p className="leading-[20px]"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="mr-[6px] inline-block align-[-2px]"><path d="M11 6.5H2M6 2.5l-4 4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>Get in touch</p></Link>
+        </div>
+      </div>
+      <div className="bg-white content-stretch flex flex-col items-center pb-[55px] pt-[23px] relative shrink-0 w-full">
+        <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#d8e7db] border-solid content-stretch flex h-[673px] items-start min-h-[673px] overflow-clip relative rounded-[var(--radius-card,20px)] shadow-[0px_13px_34px_0px_#18402e12] shrink-0 w-[1249px]">
+          <div className="border-[#dce8df] border-r border-solid content-stretch flex flex-col h-full items-start p-[26px] relative shrink-0 w-[310px]" style={{
+        backgroundImage: "linear-gradient(159.11001455668213deg, rgb(248, 251, 248) 6.1733%, rgb(225, 238, 229) 93.827%)"
+      }}>
+            <div className="content-stretch flex h-[94px] items-center px-[20px] py-[15px] relative rounded-[12px] shrink-0 w-full" style={{
+          backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 257 94' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(19.046 6.0855 -19.251 11.265 66.544 33.145)'><stop stop-color='rgba(51,120,92,1)' offset='0'/><stop stop-color='rgba(77,138,112,1)' offset='0.18468'/><stop stop-color='rgba(103,155,133,1)' offset='0.36936'/><stop stop-color='rgba(154,190,173,1)' offset='0.73872'/><stop stop-color='rgba(114,164,136,1)' offset='1'/></radialGradient></defs></svg>\")"
+        }}>
+              <div className="content-stretch flex items-start py-[8px] relative shrink-0 w-[160px]">
+                <div className="h-[28.24px] mr-[-75px] relative shrink-0 w-[124px]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgHyClinicsHome} />
+                </div>
+                <p className="[word-break:break-word] font-manrope font-bold leading-[normal] relative shrink-0 text-[20px] text-[color:var(--hyclinics-white,white)] whitespace-nowrap">
+                  HyClinics
+                </p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[58px] items-start pt-[23px] relative shrink-0 w-[257px]">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[34.5px] relative shrink-0 text-[#142b22] text-[30px] tracking-[-1.2px] whitespace-nowrap">
+                Discovery call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[31px] items-start pt-[var(--spacing-2,8px)] relative shrink-0 w-[257px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
+                30 minutes · Video call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] w-[257px]">
+                Tell us about your dental practice, your goals, and where you’d like support.
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
+              <div className="border-[#cddfd4] border-solid border-t content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
+                <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4a6358] text-[0px] whitespace-nowrap">
+                  <p className="leading-[22.5px] mb-0 text-[15px]">{fullDate}</p>
+                  <p className="font-inter font-normal leading-[22.5px] text-[15px]">{range}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-[871_0_0] flex-col h-full items-start min-w-px px-[33px] py-[26px] relative">
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#22503e] text-[12px] tracking-[1.5px] uppercase whitespace-nowrap">
+                03 / 03
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[47px] items-start pt-[7px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[39.1px] relative shrink-0 text-[#142b22] text-[34px] tracking-[-1.36px] whitespace-nowrap">
+                Enter your details
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[30px] items-start pt-[7px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
+                Tell us who will be joining the call.
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
+              <div className="gap-x-[17px] gap-y-[17px] grid grid-cols-[__427px_427px] grid-rows-[__74.50px_74.50px] relative shrink-0 w-full">
+                <div className="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#142b22] text-[14px] whitespace-nowrap">
+                      First name *
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#f9fbf9] border border-[#c5d6cb] border-solid rounded-[9px] px-[13px] py-[12px] w-full font-inter text-[15px] leading-[22.5px] text-[#142b22] placeholder:text-[#63776d] outline-none focus:border-[#5eaf8e]" type="text" name="first" placeholder="First name" value={f.first} onChange={(e) => setF({ ...f, first: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#142b22] text-[14px] whitespace-nowrap">
+                      Last name *
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#f9fbf9] border border-[#c5d6cb] border-solid rounded-[9px] px-[13px] py-[12px] w-full font-inter text-[15px] leading-[22.5px] text-[#142b22] placeholder:text-[#63776d] outline-none focus:border-[#5eaf8e]" type="text" name="last" placeholder="Last name" value={f.last} onChange={(e) => setF({ ...f, last: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-2 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#142b22] text-[14px] whitespace-nowrap">
+                      Work email *
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#f9fbf9] border border-[#c5d6cb] border-solid rounded-[9px] px-[13px] py-[12px] w-full font-inter text-[15px] leading-[22.5px] text-[#142b22] placeholder:text-[#63776d] outline-none focus:border-[#5eaf8e]" type="email" name="email" placeholder="you@yourpractice.co.us" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-2 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#142b22] text-[14px] whitespace-nowrap">
+                      Phone
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#f9fbf9] border border-[#c5d6cb] border-solid rounded-[9px] px-[13px] py-[12px] w-full font-inter text-[15px] leading-[22.5px] text-[#142b22] placeholder:text-[#63776d] outline-none focus:border-[#5eaf8e]" type="tel" name="phone" placeholder="Phone number" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[146px] items-start pt-[17px] relative shrink-0 w-[871px]">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#142b22] text-[14px] whitespace-nowrap">
+                  Additional information
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                <textarea className="bg-[#f9fbf9] border border-[#c5d6cb] border-solid rounded-[9px] px-[13px] py-[12px] w-full h-[103px] resize-none font-inter text-[15px] leading-[22.5px] text-[#142b22] placeholder:text-[#63776d] outline-none focus:border-[#5eaf8e]" name="notes" placeholder="Anything you’d like us to know before the call?" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
+              </div>
+            </div>
+            <div className="content-stretch cursor-pointer flex h-[74px] items-start justify-between pt-[21px] relative shrink-0 w-[871px]">
+              <button type="button" onClick={() => setStep(2)} className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#bad2c3] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[var(--spacing-4,16px)] py-[9px] relative rounded-[999px] shrink-0 w-[137.141px]">
+                <p className="[word-break:break-word] font-inter font-medium leading-[16.8px] not-italic relative shrink-0 text-[14px] text-[color:var(--hyclinics-forest,#0f1a16)] text-left whitespace-nowrap">
+                  ← Change time
+                </p>
+              </button>
+              <button type="button" onClick={submit} className="bg-[var(--hyclinics-forest,#0f1a16)] content-stretch flex h-[48px] items-center justify-center min-h-[40px] px-[var(--spacing-4,16px)] py-[9px] relative rounded-[999px] shrink-0 w-[157px]">
+                <p className="[word-break:break-word] font-inter font-medium leading-[16.8px] not-italic relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,white)] text-left whitespace-nowrap">
+                  Schedule meeting
+                </p>
+              </button>
+            </div>
+            <div className="content-stretch flex flex-col h-[33px] items-start pt-[13px] relative shrink-0 w-[871px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[19.5px] not-italic relative shrink-0 text-[#4a6358] text-[13px] whitespace-nowrap">
+                Booking preview · sample availability
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      )}
+      {done && (
+        <Modal
+          variant="booking"
+          title="Congratulations!"
+          subtitle="Your meeting is scheduled."
+          detail={{ title: `Discovery call · ${WD_FULL[wdIndex(day)]}, December ${day}, 2026`, sub: `${range} · Video call` }}
+          note="Check your email for the meeting link and any updates before your call."
+          onClose={() => { setDone(false); router.push("/"); }}
+        />
+      )}
+    </>
   );
 }

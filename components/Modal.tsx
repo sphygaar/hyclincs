@@ -2,7 +2,7 @@
 
 import { Icon } from "./Icons";
 
-/** Confirmation pop-up. `booking` and `audit` follow the two separate Figma frames. */
+/** Confirmation pop-up shown over the page body, under the header band (as in Figma). */
 export default function Modal({
   variant,
   title,
@@ -21,62 +21,68 @@ export default function Modal({
   const booking = variant === "booking";
   return (
     <div
-      className={`fixed inset-0 z-50 flex justify-center bg-[#0d22194f] ${booking ? "items-center" : "items-start pt-[min(222px,16vh)]"}`}
+      className="fixed inset-x-0 bottom-0 top-[140px] z-50 flex items-center justify-center bg-white pb-[55px] pt-[23px]"
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      onClick={onClose}
     >
-      <div
-        className={`relative flex flex-col items-center rounded-[24px] border border-[#d4e3d9] bg-white ${booking ? "w-[540px] px-[37px] pb-[31px] pt-[32px]" : "w-[555px] px-[37px] pb-[32px] pt-[31px]"} max-w-[calc(100vw-32px)]`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          aria-label="Close"
-          onClick={onClose}
-          className={`absolute top-[15px] flex size-[34px] items-center justify-center rounded-[17px] border border-[#dce8e1] bg-[#f6faf7] text-[22px] text-[#335c4a] ${booking ? "right-[15px]" : "right-[17px]"}`}
-        >
-          <Icon name="x" className="block size-[1em]" />
-        </button>
-        <span className="flex size-[58px] items-center justify-center rounded-[29px] border border-[#d0e4d6] text-[28px] text-[#255a43]">
-          <Icon name="check" className="block size-[1em]" />
-        </span>
-        <h2
-          className={`pt-[15px] text-center font-manrope font-bold text-[#172b23] ${booking ? "text-[40px] leading-[46px] tracking-[-1.6px]" : "text-[38px] leading-[43.7px] tracking-[-1.444px] text-[#152b23]"}`}
-        >
-          {title}
-        </h2>
-        {booking ? (
-          <p className="pt-[7px] text-center font-inter text-[19px] font-bold leading-[28.12px] text-[#172b23]">{subtitle}</p>
-        ) : (
-          <p className="w-[411px] max-w-full pt-[11px] text-center font-inter text-[16px] leading-[24px] text-[#4d6559]">{subtitle}</p>
-        )}
-        <div className="w-full pt-[22px]">
-          <div
-            className={`flex w-full items-center border border-[#d9e9df] bg-[#edf5ef] ${booking ? "gap-[14px] rounded-[13px] px-[16px] py-[14px]" : "gap-[12px] rounded-[12px] px-[14px] py-[12px]"}`}
+      <div className="relative flex w-[998px] max-w-[calc(100vw-32px)] flex-col items-start rounded-[24px] border border-solid border-[#d4e3d9] bg-white px-[37px] pb-[31px] pt-[32px] drop-shadow-[0px_26px_37px_#0f2b203d]">
+        <div className="relative flex w-full flex-col items-center">
+          <span
+            className="flex size-[58px] items-center justify-center rounded-[29px] border border-solid border-[#d0e4d6] text-[28px] text-[#255a43]"
+            style={{ backgroundImage: "linear-gradient(150deg, rgb(231, 242, 233) 7.735%, rgb(212, 233, 221) 92.265%)" }}
           >
-            {booking ? (
-              <span className="flex h-[41px] w-[39px] shrink-0 items-center justify-center rounded-[9px] bg-[#dfede4] text-[20px] text-[#2b604b]">
-                <Icon name="cal" className="block size-[1em]" />
-              </span>
-            ) : (
-              <span className="flex size-[36px] shrink-0 items-center justify-center rounded-[8px] bg-[#dcece1] text-[20px] text-[#2b604b]">
-                <Icon name="mail" className="block size-[1em]" />
-              </span>
-            )}
-            <div className="flex flex-col text-left">
-              <p className={`font-inter font-bold text-[#172b23] ${booking ? "text-[15px] leading-[22.2px]" : "text-[14px] leading-[21px] text-[#152b23]"}`}>{detail.title}</p>
-              <p className={`font-inter ${booking ? "pt-[2px] text-[14px] leading-[20.72px] text-[#4b6557]" : "text-[13px] leading-[19.5px] text-[#4b6557]"}`}>{detail.sub}</p>
+            <Icon name="check" className="block size-[1em]" />
+          </span>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="absolute right-[-0.5px] top-1/2 flex size-[34px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-[17px] border border-solid border-[#dce8e1] bg-[#f6faf7] text-[22px] text-[#335c4a]"
+          >
+            <Icon name="x" className="block size-[1em]" />
+          </button>
+        </div>
+        <div className="flex h-[61px] w-full flex-col items-center pt-[15px]">
+          <h2
+            className={`whitespace-nowrap text-center font-manrope font-bold ${booking ? "text-[40px] leading-[46px] tracking-[-1.6px] text-[#172b23]" : "text-[38px] leading-[43.7px] tracking-[-1.444px] text-[#152b23]"}`}
+          >
+            {title}
+          </h2>
+        </div>
+        <div className="flex h-[36px] w-full flex-col items-center pt-[7px]">
+          <p
+            className={`whitespace-nowrap text-center font-inter ${booking ? "text-[19px] font-bold leading-[28.12px] text-[#172b23]" : "text-[16px] font-normal leading-[24px] text-[#4d6559]"}`}
+          >
+            {subtitle}
+          </p>
+        </div>
+        <div className="flex w-full flex-col items-center pt-[22px]">
+          <div
+            className="flex h-[82px] w-full items-center gap-[14px] rounded-[13px] border border-solid border-[#d9e9df] px-[16px] py-[14px]"
+            style={{ backgroundImage: "linear-gradient(179.1deg, rgb(248, 251, 248) 6.1733%, rgb(225, 238, 229) 93.827%)" }}
+          >
+            <span
+              className={`flex shrink-0 items-center justify-center text-[#2b604b] ${booking ? "size-[46px] rounded-[9px] bg-[#dfede4]" : "size-[36px] rounded-[8px] bg-[#dcece1]"}`}
+            >
+              <Icon name={booking ? "cal" : "mail"} className="block size-[24px]" />
+            </span>
+            <div className="flex flex-col items-start gap-[6px]">
+              <p className={`whitespace-nowrap font-inter text-[20px] font-bold text-[#172b23] ${booking ? "leading-[22.2px]" : "leading-[21px]"}`}>{detail.title}</p>
+              <p className={`whitespace-nowrap pt-[2px] font-inter text-[16px] text-[#4b6557] ${booking ? "leading-[20.72px]" : "leading-[19.5px]"}`}>{detail.sub}</p>
             </div>
           </div>
         </div>
-        {note && <p className="w-[385px] max-w-full pt-[14px] text-center font-inter text-[15px] leading-[22.2px] text-[#425e50]">{note}</p>}
-        <div className={`w-full ${booking ? "pt-[24px]" : "pt-[20px]"}`}>
+        {note && (
+          <div className="flex w-full flex-col items-center pt-[14px]">
+            <p className="w-[571px] max-w-full text-center font-inter text-[16px] leading-[22.2px] text-[#425e50]">{note}</p>
+          </div>
+        )}
+        <div className="flex w-full flex-col items-center justify-center pt-[24px]">
           <button
             type="button"
             onClick={onClose}
-            className={`flex w-full items-center justify-center rounded-full px-[19px] py-[11px] font-inter text-[14px] text-white ${booking ? "h-[47px] bg-[#102019] font-[650] leading-[20.72px]" : "h-[48px] bg-[#11251d] font-bold leading-[21px]"}`}
+            className="flex h-[47px] min-h-[47px] w-[464px] max-w-full cursor-pointer items-center justify-center rounded-[99px] bg-[#0f1a16] px-[19px] py-[11px] font-inter text-[14px] font-medium text-white"
           >
             Done
           </button>
