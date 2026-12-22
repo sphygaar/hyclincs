@@ -1,0 +1,156 @@
+{
+ "dental-seo": [
+  {
+   "q": "How do you decide which dental treatments need their own search-focused pages?",
+   "a": "We look at the treatments your practice offers, the searches patients use in your area and the services you want to prioritise. This helps identify which treatments need clearer, more focused website content."
+  },
+  {
+   "q": "What makes a treatment page relevant to local dental searches?",
+   "a": null
+  },
+  {
+   "q": "Can you optimise pages for specific procedures rather than just general dentistry?",
+   "a": null
+  },
+  {
+   "q": "What happens if Google cannot properly discover some of my website pages?",
+   "a": null
+  },
+  {
+   "q": "How do you identify which website pages need SEO improvements first?",
+   "a": null
+  }
+ ],
+ "google-business-profile-management": [
+  {
+   "q": "Which details of my Google Business Profile do you review?",
+   "a": "We review your business categories, services, opening hours, contact details, website links and other important profile information to check whether it accurately represents your practice."
+  },
+  {
+   "q": "Why are business categories important for a dental practice?",
+   "a": null
+  },
+  {
+   "q": "Can you help organise the services displayed on my Google Business Profile?",
+   "a": null
+  },
+  {
+   "q": "What kind of photographs should a dental practice feature on its Google profile?",
+   "a": null
+  },
+  {
+   "q": "What should happen when my practice changes its opening hours or contact details?",
+   "a": null
+  }
+ ],
+ "website-design-development": [
+  {
+   "q": "How should a dental website organise its treatment information?",
+   "a": "Each priority treatment should have a clearly structured page explaining the service, helping visitors understand what the procedure involves and making it easy to find relevant contact or appointment options."
+  },
+  {
+   "q": "What website elements are particularly important for mobile users?",
+   "a": null
+  },
+  {
+   "q": "How can a dental website make it easier for patients to contact the practice?",
+   "a": null
+  },
+  {
+   "q": "What information should a dental practice include on its treatment pages?",
+   "a": null
+  },
+  {
+   "q": "What do you check before a redesigned website goes live?",
+   "a": null
+  }
+ ],
+ "ai-search-visibility": [
+  {
+   "q": "{`What kind of patient questions should a dental practice's online content address for AI search?`}",
+   "a": "Content can address specific questions about treatments, procedures, symptoms, locations and specialist services. For example, patients may ask about dental implant options or where to find a particular dental specialist."
+  },
+  {
+   "q": "Why does consistency in practice information matter for AI search?",
+   "a": null
+  },
+  {
+   "q": "Can my practice appear in AI-generated answers even if patients don’t search for it by name?",
+   "a": null
+  },
+  {
+   "q": "Can AI platforms misunderstand or leave out information about my dental practice?",
+   "a": null
+  },
+  {
+   "q": "How do you decide which website content needs to be improved for AI search?",
+   "a": null
+  }
+ ],
+ "social-media-management": [
+  {
+   "q": "What types of content can help introduce a dental practice to prospective patients?",
+   "a": "Content can include introductions to your dentists and team, photographs of the practice, treatment explainers, useful dental-care information and reminders related to routine check-ups."
+  },
+  {
+   "q": "{`How can social media content communicate a dentist's expertise without becoming overly technical?`}",
+   "a": null
+  },
+  {
+   "q": "Do I need to provide all the photographs and videos for my social media content?",
+   "a": null
+  },
+  {
+   "q": "How can a dental practice feature its team and facilities while maintaining patient privacy?",
+   "a": null
+  },
+  {
+   "q": "Which social media engagement indicators are useful beyond follower count?",
+   "a": null
+  }
+ ],
+ "local-listings-visibility": [
+  {
+   "q": "What information should remain consistent across online dental directories?",
+   "a": "Your practice name, address, telephone number and opening hours should be accurate and consistent. Website links and practice descriptions should also reflect your current business information."
+  },
+  {
+   "q": "What happens if my practice appears under different names or addresses online?",
+   "a": null
+  },
+  {
+   "q": "How do you identify which online directories are relevant to my practice?",
+   "a": null
+  },
+  {
+   "q": "{` What if I cannot access or claim an existing directory listing?`}",
+   "a": null
+  },
+  {
+   "q": "What makes a local website or directory useful for building links to a dental practice?",
+   "a": null
+  }
+ ],
+ "monthly-performance-reports": [
+  {
+   "q": "Why is it important to compare monthly performance with an initial baseline?",
+   "a": "A starting report provides a reference point for understanding subsequent changes. Comparing later results with this baseline helps distinguish actual progress from isolated performance figures."
+  },
+  {
+   "q": "How do you assess whether changes in search rankings are meaningful?",
+   "a": null
+  },
+  {
+   "q": "How can competitor comparisons help a dental practice make marketing decisions?",
+   "a": null
+  },
+  {
+   "q": "Why should website activity and social media performance be considered together?",
+   "a": null
+  },
+  {
+   "q": "How can a practice use its monthly report to decide what to improve next?",
+   "a": null
+  }
+ ]
+}
