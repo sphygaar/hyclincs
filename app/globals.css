@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-inter: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-manrope: "Manrope Variable", "Manrope", system-ui, sans-serif;
+}
+
+:root {
+  --hyclinics-forest: #0f1a16;
+  --hyclinics-sage: #c1d5cc;
+  --hyclinics-white: #ffffff;
+}
+
+html,
+body {
+  margin: 0;
+  background: #fff;
+  font-family: var(--font-inter);
+}
+
+/* Figma frames are drawn at 1441px; scroll sideways on narrower screens until responsive rules are added. */
+body {
+  min-width: 1441px;
+}
+
+.hy-hero{background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 1441 597' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(6.5 -43.2 -104.27 -15.689 656 432)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>");background-size:100% 100%;background-repeat:no-repeat}
+html{scroll-behavior:smooth}
