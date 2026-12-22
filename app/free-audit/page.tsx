@@ -1,81 +1,273 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import SiteNav from "@/components/SiteNav";
+import { NavPill } from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import Modal from "@/components/Modal";
 import { Icon } from "@/components/Icons";
 
-const input = "h-[34px] w-full rounded-[6px] border border-[#d6e2dc] bg-white px-[10px] font-inter text-[12px] text-[#0f1a16] placeholder:text-[#8fa399] focus:border-[#3d7a5e] focus:outline-none";
-const label = "mb-[4px] block font-inter text-[11px] font-semibold text-[#2f4a3e]";
-
-function Field({ l, req, children }: { l: string; req?: boolean; children: React.ReactNode }) {
-  return (<div><span className={label}>{l}{req && " *"}</span>{children}</div>);
-}
+const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
+const COUNTRIES = ["United States", "Canada", "United Kingdom", "Ireland", "Australia", "New Zealand", "India", "United Arab Emirates", "Other"];
 
 export default function FreeAudit() {
-  const [done, setDone] = useState(false);
   const router = useRouter();
+  const [done, setDone] = useState(false);
+  const [f, setF] = useState({ practice: "", website: "", city: "", state: "", postal: "", country: "", services: "", fullName: "", email: "", phone: "", bookCall: false });
+  const submit = () => {
+    const form = document.getElementById("audit-form") as HTMLElement | null;
+    const fields = Array.from(form?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea") ?? []);
+    for (const el of fields) {
+      if (!el.checkValidity()) { el.reportValidity(); return; }
+    }
+    window.scrollTo(0, 0);
+    setDone(true);
+  };
   return (
-    <div className="w-full bg-white">
-      <div className="w-full bg-gradient-to-b from-[#8dbdaa] via-[#c4d9d4] to-white pb-[10px]">
-        <div className="mx-auto max-w-[1441px]"><SiteNav /></div>
-      </div>
-      <main className="mx-auto flex w-full max-w-[1249px] items-start gap-[56px] pb-[90px] pt-[34px]">
-        <div className="w-[520px] shrink-0 pt-[20px]">
-          <p className="font-manrope text-[13px] font-bold uppercase tracking-[0.15em] text-[#3d7a5e]">Free visibility audit</p>
-          <h1 className="mt-[10px] font-manrope text-[48px] font-medium leading-[48px] tracking-[-0.04em] text-[#0f1a16]">See where your practice stands <span className="text-[#3d7a5e]">on Google and AI.</span></h1>
-          <p className="mt-[20px] font-inter text-[15px] leading-[24px] text-[#4c5f56]">Share your practice details and where we should send your report.</p>
-          <p className="mt-[28px] border-b border-[#dbe7e1] pb-[16px] font-inter text-[13px] text-[#4c5f56]">Your report in 3 working days. No obligation.</p>
-          <div className="mt-[18px] border-b border-[#dbe7e1] pb-[16px]">
-            <h2 className="font-manrope text-[16px] font-semibold text-[#0f1a16]">What is a visibility audit?</h2>
-            <p className="mt-[6px] font-inter text-[13px] leading-[20px] text-[#4c5f56]">A free report on where you stand on Google Maps, Google Search and AI compared with local competitors.</p>
+    <div id="audit-form" className="bg-white content-stretch flex flex-col items-start relative min-h-[100vh] w-full">
+<div className="content-stretch flex flex-col h-[140px] items-start pt-[21px] px-[96px] relative shrink-0 w-full" style={{
+    backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1441 140' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(6.5 -10.131 -104.27 -3.6792 656 101.31)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>\")"
+  }}>
+        <div className="content-stretch flex flex-col items-center relative shrink-0 w-full">
+          <NavPill />
+        </div>
+        <div className="content-stretch flex flex-col h-[36px] items-start pt-[var(--spacing-4,16px)] relative shrink-0 w-[1249px]" />
+      </div><div className="bg-white content-stretch flex flex-col items-center pb-[64px] pt-[34px] relative shrink-0 w-full">
+        <div className="gap-x-[41px] gap-y-[41px] grid grid-cols-[__476px_732px] grid-rows-[_935px] relative shrink-0 w-[1249px]">
+          <div className="col-1 content-stretch flex flex-col h-[586.203px] items-start justify-self-stretch pr-[20px] py-[var(--spacing-8,32px)] relative row-1 self-start shrink-0">
+            <div className="h-[34px] relative shrink-0 w-full">
+              <div className="absolute content-stretch flex h-[34px] items-start left-0 px-0 py-[7px] rounded-[99px] top-0">
+                <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[24px] text-[color:var(--seafoam,#5eaf8e)] tracking-[1.44px] uppercase whitespace-nowrap">
+                  Free visibility audit
+                </p>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[var(--spacing-4,16px)] relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[0] relative shrink-0 text-[#152b23] text-[55px] w-[456px]">
+                <span className="leading-[50px]">{`See where your practice stands on `}</span>
+                <span className="leading-[50px] text-[#2c6a53]">Google and AI.</span>
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[43px] items-start max-w-[405px] pt-[14px] relative shrink-0 w-[405px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[28.5px] not-italic relative shrink-0 text-[#405d50] text-[19px] whitespace-nowrap">
+                Your report in 3 working days. No obligation.
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[30px] relative shrink-0 w-full">
+              <div className="border-[#d7e8dc] border-solid border-t content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                  <p className="[word-break:break-word] font-manrope font-bold leading-[0] relative shrink-0 text-[#152b23] text-[21px] tracking-[-0.42px] whitespace-nowrap">
+                    <span className="leading-[24.15px]">What is a visibility audi</span>
+                    <span className="leading-[24.15px]">t</span>
+                    <span className="leading-[24.15px]">?</span>
+                  </p>
+                </div>
+                <div className="content-stretch flex flex-col items-start pt-[6px] relative shrink-0 w-[456px]">
+                  <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4d6559] text-[15px] w-[456px]">
+                    A free report on where you stand on Google Maps, Google Search and AI compared with local competitors.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[19px] relative shrink-0 w-full">
+              <div className="border-[#d7e8dc] border-solid border-t content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                  <p className="[word-break:break-word] font-manrope font-bold leading-[0] relative shrink-0 text-[#152b23] text-[21px] tracking-[-0.42px] whitespace-nowrap">
+                    <span className="leading-[24.15px]">Is the audit real</span>
+                    <span className="leading-[24.15px]">l</span>
+                    <span className="leading-[24.15px]">y free?</span>
+                  </p>
+                </div>
+                <div className="content-stretch flex flex-col items-start pt-[6px] relative shrink-0 w-[456px]">
+                  <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4d6559] text-[15px] w-[456px]">
+                    Yes. The visibility audit is free, with no obligation. If you sign up through the Leixir Group or Dental Infinity, the marketing program is also free to you.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="mt-[18px]">
-            <h2 className="font-manrope text-[16px] font-semibold text-[#0f1a16]">Is the audit really free?</h2>
-            <p className="mt-[6px] font-inter text-[13px] leading-[20px] text-[#4c5f56]">Yes. The visibility audit is free, with no obligation. If you sign up through the Leixir Group or Dental Infinity, the marketing program is also free to you.</p>
+          <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dbe8df] border-solid col-2 content-stretch drop-shadow-[0px_13px_17px_#18402e12] flex flex-col gap-[6px] h-[981px] items-start justify-self-stretch pb-[25px] pt-[26px] px-[31px] relative rounded-[23px] row-1 self-start shrink-0">
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-manrope font-bold leading-[34.5px] relative shrink-0 text-[#152b23] text-[30px] whitespace-nowrap">
+                Request your free audit
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[25px] items-start pt-[4px] relative shrink-0 w-[668px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[21px] not-italic relative shrink-0 text-[#4d6559] text-[14px] whitespace-nowrap">
+                Share your practice details and where we should send your report.
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col h-[43px] items-start pt-[22px] relative shrink-0 w-[668px]">
+              <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4d6559] text-[14px] tracking-[1.68px] uppercase whitespace-nowrap">
+                <span className="leading-[21px]">Your pra</span>
+                <span className="leading-[21px]">c</span>
+                <span className="leading-[21px]">tice</span>
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[9px] relative shrink-0 w-full">
+              <div className="gap-x-[15px] gap-y-[16px] grid grid-cols-[__326.50px_326.50px] grid-rows-[_____69px_69px_69px_69px_95px] relative shrink-0 w-full">
+                <div className="col-[1/span_2] content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                      <span className="leading-[21px]">{`Practice name `}</span>
+                      <span className="leading-[21px] text-[#265c48]">*</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="text" name="practice" placeholder="e.g. Parkside Dental" value={f.practice} onChange={(e) => setF({ ...f, practice: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-[1/span_2] content-stretch flex flex-col items-start justify-self-stretch relative row-2 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[0px] whitespace-nowrap">
+                      <span className="leading-[21px] text-[14px]">{`Website `}</span>
+                      <span className="font-inter font-normal leading-[21px] text-[#586f63] text-[14px]">(if you have one)</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="text" name="website" placeholder="yourpractice.com" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} />
+                  </div>
+                </div>
+                <div className="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-3 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                      <span className="leading-[21px]">{`Town or city `}</span>
+                      <span className="leading-[21px] text-[#265c48]">*</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="text" name="city" placeholder="Enter town or city" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-3 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                      <span className="leading-[21px]">{`State or county `}</span>
+                      <span className="leading-[21px] text-[#265c48]">*</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="text" name="state" placeholder="Enter state or county" value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-4 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                      <span className="leading-[21px]">{`Postal / Zip code `}</span>
+                      <span className="leading-[21px] text-[#265c48]">*</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="text" name="postal" placeholder="Enter postal code" value={f.postal} onChange={(e) => setF({ ...f, postal: e.target.value })} required />
+                  </div>
+                </div>
+                <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-4 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                      <span className="leading-[21px]">{`Country `}</span>
+                      <span className="leading-[21px] text-[#265c48]">*</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <div className="relative w-full"><select className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e] appearance-none pr-[32px]" name="country" value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })} required><option value="">Choose a country</option>{COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}</select><Icon name="chevR" className="pointer-events-none absolute right-[12px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 rotate-90 text-[#586f63]" /></div>
+                  </div>
+                </div>
+                <div className="col-[1/span_2] content-stretch flex flex-col items-start justify-self-stretch relative row-5 self-stretch shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                      <span className="leading-[21px]">{`Treatments offered `}</span>
+                      <span className="leading-[21px] text-[#265c48]">*</span>
+                    </p>
+                  </div>
+                  <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                    <textarea className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[84px] resize-none w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" name="services" placeholder="e.g. Cleanings, implants, orthodontics, root canals. For groups, list services across all locations." value={f.services} onChange={(e) => setF({ ...f, services: e.target.value })} required />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[20px] relative shrink-0 w-full">
+              <div className="border-[#e0ebe3] border-solid border-t content-stretch flex flex-col items-start relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col h-[33px] items-start pt-[15px] relative shrink-0 w-[668px]">
+                  <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#2a5946] text-[12px] tracking-[1.44px] uppercase whitespace-nowrap">
+                    <span className="leading-[18px]">Where to se</span>
+                    <span className="leading-[18px]">n</span>
+                    <span className="leading-[18px]">d your report</span>
+                  </p>
+                </div>
+                <div className="content-stretch flex flex-col items-start pt-[9px] relative shrink-0 w-full">
+                  <div className="gap-x-[15px] gap-y-[16px] grid grid-cols-[__326.50px_326.50px] grid-rows-[__69px_69px] relative shrink-0 w-full">
+                    <div className="col-[1/span_2] content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                        <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                          <span className="leading-[21px]">{`Your name `}</span>
+                          <span className="leading-[21px] text-[#265c48]">*</span>
+                        </p>
+                      </div>
+                      <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                        <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="text" name="fullName" placeholder="Full name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} required />
+                      </div>
+                    </div>
+                    <div className="col-1 content-stretch flex flex-col items-start justify-self-stretch relative row-2 self-stretch shrink-0">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                        <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                          <span className="leading-[21px]">{`Email `}</span>
+                          <span className="leading-[21px] text-[#265c48]">*</span>
+                        </p>
+                      </div>
+                      <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                        <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="email" name="email" placeholder="you@yourpractice.com" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} required />
+                      </div>
+                    </div>
+                    <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-2 self-stretch shrink-0">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                        <p className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#152b23] text-[0px] whitespace-nowrap">
+                          <span className="leading-[21px] text-[14px]">{`Phone `}</span>
+                          <span className="font-inter font-normal leading-[21px] text-[#586f63] text-[14px]">(optional)</span>
+                        </p>
+                      </div>
+                      <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
+                        <input className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e]" type="tel" name="phone" placeholder="Phone number" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex gap-[9px] h-[37px] items-center pt-[var(--spacing-4,16px)] relative shrink-0 w-[668px]">
+              <input type="checkbox" name="bookCall" checked={f.bookCall} onChange={(e) => setF({ ...f, bookCall: e.target.checked })} className="size-[17px] shrink-0 cursor-pointer rounded-[4px] border border-[#a6c5b4] accent-[#2c6a53]" />
+              <p className="[word-break:break-word] font-inter font-[650] leading-[21px] not-italic relative shrink-0 text-[#152b23] text-[14px] whitespace-nowrap">
+                I’d also like to book a call
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
+              <div role="button" tabIndex={0} onClick={submit} onKeyDown={(e) => { if (e.key === "Enter") submit(); }} className="cursor-pointer bg-[var(--hyclinics-forest,#0f1a16)] content-stretch flex gap-[10px] h-[48px] items-center justify-center min-h-[48px] px-[19px] py-[11px] relative rounded-[99px] shrink-0 w-full">
+                <span className="[word-break:break-word] block cursor-pointer font-inter font-medium leading-[0] not-italic relative shrink-0 text-[15px] text-[color:var(--color-text-secondary,white)] whitespace-nowrap">
+                  <p className="leading-[22.5px]">Get my free visibility audit</p>
+                </span>
+                <div className="content-stretch flex flex-col items-start relative shrink-0">
+                  <p className="[word-break:break-word] font-inter font-bold leading-[22.5px] not-italic relative shrink-0 text-[15px] text-[color:var(--color-text-secondary,white)] whitespace-nowrap">
+                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="ml-[6px] inline-block align-[-2px]"><path d="M2 6.5h9M7 2.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col h-[31px] items-start pt-[11px] relative shrink-0 w-[668px]">
+              <p className="[word-break:break-word] font-inter font-normal leading-[19.5px] not-italic relative shrink-0 text-[#526c5e] text-[13px] whitespace-nowrap">
+                * Required fields · Free, with no obligation.
+              </p>
+            </div>
           </div>
         </div>
-
-        <form
-          className="w-[640px] shrink-0 rounded-[16px] border border-[#dbe7e1] bg-white p-[28px] shadow-[0_12px_40px_rgba(15,26,22,0.08)]"
-          onSubmit={(e) => { e.preventDefault(); setDone(true); }}
-        >
-          <h2 className="font-manrope text-[24px] font-semibold tracking-[-0.02em] text-[#0f1a16]">Request your free audit</h2>
-          <p className="mt-[4px] font-inter text-[12px] text-[#4c5f56]">Share your practice details and where we should send your report.</p>
-          <p className="mt-[18px] font-inter text-[10px] font-bold uppercase tracking-[0.18em] text-[#2f6e59]">Your practice</p>
-          <div className="mt-[8px] grid grid-cols-1 gap-[12px]">
-            <Field l="Practice name" req><input required className={input} placeholder="e.g. Parkside Dental" /></Field>
-            <Field l="Website (if you have one)"><input className={input} placeholder="yourpractice.com" /></Field>
-            <div className="grid grid-cols-2 gap-[12px]">
-              <Field l="Town or city" req><input required className={input} placeholder="Enter town or city" /></Field>
-              <Field l="State or county" req><input required className={input} placeholder="Enter state or county" /></Field>
-              <Field l="Postal / Zip code" req><input required className={input} placeholder="Enter postal code" /></Field>
-              <Field l="Country" req>
-                <select required defaultValue="" className={input}>
-                  <option value="" disabled>Choose a country</option>
-                  <option>United States</option><option>United Kingdom</option><option>Canada</option><option>India</option><option>Australia</option><option>Other</option>
-                </select>
-              </Field>
-            </div>
-            <Field l="Treatments offered" req><textarea required rows={3} className={`${input} h-[70px] py-[8px]`} placeholder="e.g. Cleanings, implants, orthodontics, root canals. For groups, list services across all locations." /></Field>
-          </div>
-          <p className="mt-[18px] font-inter text-[10px] font-bold uppercase tracking-[0.18em] text-[#2f6e59]">Where to send your report</p>
-          <div className="mt-[8px] grid grid-cols-2 gap-[12px]">
-            <div className="col-span-2"><Field l="Your name" req><input required className={input} placeholder="Full name" /></Field></div>
-            <Field l="Email" req><input required type="email" className={input} placeholder="you@yourpractice.com" /></Field>
-            <Field l="Phone (optional)"><input type="tel" className={input} placeholder="Phone number" /></Field>
-          </div>
-          <label className="mt-[14px] flex items-center gap-[8px] font-inter text-[12px] text-[#2f4a3e]"><input type="checkbox" className="h-[13px] w-[13px] accent-[#2f6e59]" />I’d also like to book a call</label>
-          <button type="submit" className="mt-[16px] flex h-[40px] w-full items-center justify-center gap-[8px] rounded-[8px] bg-[#0f1a16] font-inter text-[13px] font-semibold text-white">Get my free visibility audit <Icon name="arrow" className="h-[13px] w-[13px]" /></button>
-          <p className="mt-[10px] font-inter text-[10px] text-[#6a7d73]">* Required fields · Free, with no obligation.</p>
-        </form>
-      </main>
+      </div>
       <SiteFooter />
       {done && (
-        <Modal variant="audit" title="Audit request received." subtitle="Thanks for sharing your practice details. We’ll review your visibility on Google Search, Maps and AI."
+        <Modal
+          variant="audit"
+          title="Audit request received."
+          subtitle="Thanks for sharing your practice details. We’ll review your visibility on Google Search, Maps and AI."
           detail={{ title: "Look for your report in 3 working days", sub: "We’ll send it to the email address you provided." }}
-          note="Check your email for any updates." onClose={() => { setDone(false); router.push("/"); }} />
+          note="Check your email for any updates."
+          onClose={() => { setDone(false); router.push("/"); }}
+        />
       )}
     </div>
   );
