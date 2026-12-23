@@ -122,7 +122,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/dental-seo" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:6587" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:6588">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>
@@ -313,7 +313,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/google-business-profile-management" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:6674" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:6675">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>
@@ -535,7 +535,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/website-design-development" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:6771" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:6772">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>
@@ -710,7 +710,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/ai-search-visibility" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:6846" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:6847">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>
@@ -908,7 +908,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/local-listings-visibility" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:6934" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:6935">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>
@@ -1107,7 +1107,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/social-media-management" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:7023" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:7024">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>
@@ -1320,7 +1320,7 @@ function ServicesPage() {
               </div>
               <Link href="/services/monthly-performance-reports" className="content-stretch cursor-pointer flex flex-col h-[41px] items-start pt-[13px] relative shrink-0 w-[382px]" data-node-id="468:7115" data-name="Paragraph">
                 <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#24694d] text-[15px] text-left tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="468:7116">
-                  <p className="leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
+                  <p className="explore-link leading-[28px]">Explore service <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></p>
                 </div>
               </Link>
             </div>

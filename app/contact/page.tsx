@@ -58,13 +58,7 @@ export default function Page() {
               <p className="[word-break:break-word] font-inter font-normal leading-[22.05px] not-italic relative shrink-0 text-[#4a6358] text-[15px] w-[252.25px]">
                 A 30-minute conversation about your practice and where HyClinics can help.
               </p>
-              <Link href="/book-a-call" className="content-stretch cursor-pointer flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative">
-                <div className="bg-white border border-[#dee7e0] border-solid content-stretch flex items-center justify-center min-h-[40px] px-[var(--spacing-4,16px)] py-[9px] relative rounded-[99px] shrink-0 w-[134.516px]">
-                  <p className="[word-break:break-word] font-inter font-medium leading-[16.8px] not-italic relative shrink-0 text-[14px] text-[color:var(--color-action-primary-text,#073d35)] text-left whitespace-nowrap">
-                    Book my call<svg width="11" height="11" viewBox="0 0 11 11" fill="none" className="ml-[4px] inline-block"><path d="M2 9l7-7M3.5 2H9v5.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </p>
-                </div>
-              </Link>
+              <div className="flex min-h-px flex-[1_0_0] flex-col items-start justify-end pt-[16px]"><HyClinicsButton href="/book-a-call">Book my call<svg width="11" height="11" viewBox="0 0 11 11" fill="none" className="ml-[4px] inline-block"><path d="M2 9l7-7M3.5 2H9v5.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg></HyClinicsButton></div>
             </div>
             <div className="bg-[#f7f9f7] border border-[#dee7e0] border-solid content-stretch drop-shadow-[0px_5px_8px_#1c47330a] flex flex-col h-full items-start min-h-[229px] px-[23px] py-[21px] relative rounded-[19px] shrink-0 max-lg:w-full">
               <div className="bg-[#fcfdfc] border border-[#d4e1d8] border-solid relative rounded-[10px] shrink-0 size-[38px]">

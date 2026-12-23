@@ -38,7 +38,7 @@ function GoogleBusinessProfileManagement() {
         <div className="content-stretch flex flex-col items-center relative shrink-0 w-full" data-node-id="468:2918" data-name="Container:margin">
           <div className="content-stretch flex flex-col items-start max-w-[1249px] relative shrink-0 w-[1249px]" data-node-id="468:2919" data-name="Container">
             <div className="h-[83px] relative shrink-0 w-full" data-node-id="468:2920" data-name="Container">
-              <Link href="/services" className="inline-flex items-center gap-[8px] rounded-full border border-white/40 bg-white/10 px-[16px] py-[8px] font-inter text-[14px] font-medium text-white"><Icon name="arrowLeft" className="inline-block h-[1em] w-[1em]" />All services</Link>
+              <div className="pt-[22px]"><HyClinicsButton href="/services" variant="secondary"><Icon name="arrowLeft" className="inline-block h-[1em] w-[1em]" />All services</HyClinicsButton></div>
             </div>
             <div className="content-stretch flex gap-[53px] items-center relative shrink-0 w-[1249px]" data-node-id="468:2923" data-name="Container">
               <div className="content-stretch flex flex-[584_0_0] flex-col items-start min-w-px relative" data-node-id="468:2924" data-name="Container">

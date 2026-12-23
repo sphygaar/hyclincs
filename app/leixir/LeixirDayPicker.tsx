@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Icon } from "@/components/Icons";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
@@ -18,10 +19,7 @@ export default function LeixirDayPicker() {
             className={`h-[34px] flex-1 rounded-full font-inter text-[12px] font-medium ${day === d ? "bg-[#2f6e59] text-white" : "bg-[#ede8f7] text-[#49336d] hover:bg-[#e2dbf2]"}`}>{d}</button>
         ))}
       </div>
-      <a href={`mailto:?subject=${encodeURIComponent("Leixir x HyClinics: program call request")}&body=${body}`}
-        className="mt-[20px] flex h-[52px] w-full items-center justify-between rounded-full bg-[#0f1a16] px-[26px] font-inter text-[15px] font-medium text-white">
-        <span className="text-[12.75px] font-medium">Draft a call request</span> <Icon name="arrow" className="h-[16px] w-[16px]" />
-      </a>
+      <HyClinicsButton href={`mailto:?subject=${encodeURIComponent("Leixir x HyClinics: program call request")}&body=${body}`} variant="black" className="mt-[20px] w-full">Draft a call request <Icon name="arrow" className="h-[16px] w-[16px]" /></HyClinicsButton>
       <p className="mt-[12px] font-inter text-[11px] leading-[16px] text-[#6a7d73]">Send the draft to your Leixir representative with your preferred time and time zone.</p>
     </>
   );

@@ -46,3 +46,10 @@ div:not([class*="absolute"]),p,h1,h2,h3,h4,h5,h6,section,ul,li{max-width:100%}
 body{font-size:16px}
 [class*="w-["]:not(img):not(svg):not([class*="size-"]){max-width:100%}
 }
+
+/* "Explore service" links: sliding underline + nudging arrow on hover */
+.explore-link{display:inline-block}
+.explore-link{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 2px)/0 1.5px no-repeat;transition:background-size .3s ease-out}
+a:hover .explore-link{background-size:100% 1.5px}
+.explore-link svg{transition:transform .3s ease-out}
+a:hover .explore-link svg{transform:translateX(4px)}

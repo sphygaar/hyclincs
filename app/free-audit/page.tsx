@@ -5,6 +5,7 @@ import { NavPill } from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import Modal from "@/components/Modal";
 import { Icon } from "@/components/Icons";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
 // The audit is currently offered in the USA only.
@@ -240,16 +241,7 @@ export default function FreeAudit() {
               </p>
             </div>
             <div className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
-              <div role="button" tabIndex={0} onClick={submit} onKeyDown={(e) => { if (e.key === "Enter") submit(); }} className="cursor-pointer bg-[var(--hyclinics-forest,#0f1a16)] content-stretch flex gap-[10px] h-[48px] items-center justify-center min-h-[48px] px-[19px] py-[11px] relative rounded-[99px] shrink-0 w-full">
-                <span className="[word-break:break-word] block cursor-pointer font-inter font-medium leading-[0] not-italic relative shrink-0 text-[15px] text-[color:var(--color-text-secondary,white)] whitespace-nowrap">
-                  <p className="leading-[22.5px]">Get my free visibility audit</p>
-                </span>
-                <div className="content-stretch flex flex-col items-start relative shrink-0">
-                  <p className="[word-break:break-word] font-inter font-bold leading-[22.5px] not-italic relative shrink-0 text-[15px] text-[color:var(--color-text-secondary,white)] whitespace-nowrap">
-                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="ml-[6px] inline-block align-[-2px]"><path d="M2 6.5h9M7 2.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </p>
-                </div>
-              </div>
+              <HyClinicsButton variant="black" onClick={submit} className="w-full">Get my free visibility audit <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="inline-block"><path d="M2 6.5h9M7 2.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></HyClinicsButton>
             </div>
             <div className="content-stretch flex flex-col h-[31px] items-start pt-[11px] relative shrink-0 w-[668px]">
               <p className="[word-break:break-word] font-inter font-normal leading-[19.5px] not-italic relative shrink-0 text-[#526c5e] text-[13px] whitespace-nowrap">

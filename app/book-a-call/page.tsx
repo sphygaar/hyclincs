@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavPill } from "@/components/SiteNav";
 import Modal from "@/components/Modal";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
 const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -421,16 +422,12 @@ export default function BookACall() {
               </div>
             </div>
             <div className="content-stretch cursor-pointer flex h-[74px] items-start justify-between pt-[21px] relative shrink-0 w-[871px]">
-              <button type="button" onClick={() => setStep(2)} className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#bad2c3] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[var(--spacing-4,16px)] py-[9px] relative rounded-[999px] shrink-0 w-[137.141px]">
+              <button type="button" onClick={() => setStep(2)} className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#bad2c3] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[var(--spacing-4,16px)] py-[9px] relative rounded-[999px] shrink-0 w-[137.141px] transition-colors hover:bg-[#edf4ee] active:bg-[#dcebe1]">
                 <p className="[word-break:break-word] font-inter font-medium leading-[16.8px] not-italic relative shrink-0 text-[14px] text-[color:var(--hyclinics-forest,#0f1a16)] text-left whitespace-nowrap">
                   ← Change time
                 </p>
               </button>
-              <button type="button" onClick={submit} className="bg-[var(--hyclinics-forest,#0f1a16)] content-stretch flex h-[48px] items-center justify-center min-h-[40px] px-[var(--spacing-4,16px)] py-[9px] relative rounded-[999px] shrink-0 w-[157px]">
-                <p className="[word-break:break-word] font-inter font-medium leading-[16.8px] not-italic relative shrink-0 text-[14px] text-[color:var(--color-text-secondary,white)] text-left whitespace-nowrap">
-                  Schedule meeting
-                </p>
-              </button>
+              <HyClinicsButton variant="black" onClick={submit}>Schedule meeting</HyClinicsButton>
             </div>
             <div className="content-stretch flex flex-col h-[33px] items-start pt-[13px] relative shrink-0 w-[871px]">
               <p className="[word-break:break-word] font-inter font-normal leading-[19.5px] not-italic relative shrink-0 text-[#4a6358] text-[13px] whitespace-nowrap">

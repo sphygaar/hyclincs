@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icons";
 import LeixirDayPicker from "./LeixirDayPicker";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 export const metadata: Metadata = {
   title: "Leixir × HyClinics | Be the dentist patients find",
@@ -52,7 +53,7 @@ export default function LeixirPage() {
             <a href="#program">The program</a>
             <a href="#how">How it works</a>
             <a href="#faqs">FAQs</a>
-            <Link href="/book-a-call" className="flex h-[40px] items-center gap-[14px] rounded-full bg-[#0f1a16] px-[20px] text-[12px] font-medium text-white">Request a call <Icon name="arrow" className="h-[13px] w-[13px]" /></Link>
+            <HyClinicsButton href="/book-a-call" variant="black">Request a call <Icon name="arrow" className="h-[13px] w-[13px]" /></HyClinicsButton>
           </nav>
         </div>
       </header>
@@ -65,7 +66,7 @@ export default function LeixirPage() {
             <h1 className="mt-[22px] font-manrope text-[74px] font-medium leading-[74px] tracking-[-0.054em]">Be the dentist patients find.</h1>
             <p className="mt-[26px] w-[430px] text-[15.75px] leading-[23px]">Get a year of marketing from HyClinics at no extra cost when you meet Leixir’s monthly lab spend requirement.</p>
             <div className="mt-[28px] flex items-center gap-[28px]">
-              <Link href="/free-audit" className="flex h-[48px] items-center gap-[40px] rounded-full bg-white px-[24px] text-[13px] font-medium text-[#0f1a16]">Get your free audit <Icon name="arrow" className="h-[13px] w-[13px] rotate-45" /></Link>
+              <HyClinicsButton href="/free-audit">Get your free audit <Icon name="arrow" className="h-[13px] w-[13px] rotate-45" /></HyClinicsButton>
               <Link href="/book-a-call" className="flex items-center gap-[10px] text-[13px] font-medium">Request a 30-minute call <Icon name="arrow" className="h-[13px] w-[13px]" /></Link>
             </div>
             <p className="mt-[18px] text-[11px]">Get results in three business days. No obligation.</p>
@@ -169,7 +170,7 @@ export default function LeixirPage() {
             <Eyebrow light>Free visibility audit</Eyebrow>
             <h2 className="mt-[20px] font-manrope text-[61px] font-medium leading-[61px] tracking-[-0.045em]">How do patients find you today?</h2>
             <p className="mt-[24px] text-[16px] leading-[23px]">See how your practice appears on Google Search, Google Maps, ChatGPT and Gemini. Get results in three business days, with no obligation.</p>
-            <Link href="/free-audit" className="mt-[26px] inline-flex h-[48px] items-center gap-[40px] rounded-full bg-white px-[24px] text-[13px] font-medium text-[#0f1a16]">Get your free audit <Icon name="arrow" className="h-[13px] w-[13px] rotate-45" /></Link>
+            <HyClinicsButton href="/free-audit">Get your free audit <Icon name="arrow" className="h-[13px] w-[13px] rotate-45" /></HyClinicsButton>
           </div>
           <div className="w-[384px] rounded-[28px] bg-white p-[32px] text-[#0f1a16] shadow-[0_20px_50px_rgba(15,26,22,0.18)]">
             <div className="flex items-start justify-between">

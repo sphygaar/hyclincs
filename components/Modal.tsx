@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "./Icons";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 /** Confirmation pop-up shown over the page body, under the header band (as in Figma). */
 export default function Modal({
@@ -79,13 +80,7 @@ export default function Modal({
           </div>
         )}
         <div className="flex w-full flex-col items-center justify-center pt-[24px]">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex h-[47px] min-h-[47px] w-[464px] max-w-full cursor-pointer items-center justify-center rounded-[99px] bg-[#0f1a16] px-[19px] py-[11px] font-inter text-[14px] font-medium text-white"
-          >
-            Done
-          </button>
+          <HyClinicsButton variant="black" onClick={onClose} className="w-[464px] max-w-full">Done</HyClinicsButton>
         </div>
       </div>
     </div>

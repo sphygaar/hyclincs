@@ -16,7 +16,7 @@ export default function Page() {
       <header className="hy-hero w-full">
         <div className="mx-auto w-full max-w-[1441px] pb-[67px]">
           <SiteNav />
-          <div className="px-[96px] pt-[28px]"><Link href="/services" className="inline-flex items-center gap-[8px] rounded-full border border-white/40 bg-white/10 px-[16px] py-[8px] font-inter text-[14px] font-medium text-white"><Icon name="arrowLeft" className="inline-block h-[1em] w-[1em]" />All services</Link></div>
+          <div className="px-[96px] pt-[28px]"><div className="pt-[22px]"><HyClinicsButton href="/services" variant="secondary"><Icon name="arrowLeft" className="inline-block h-[1em] w-[1em]" />All services</HyClinicsButton></div></div>
           <div className="mt-[34px] flex items-start justify-between px-[96px]">
             <div className="w-[640px] pt-[36px] text-white">
               <h1 className="font-manrope text-[56px] font-medium leading-[60px] tracking-[-0.04em]">Monthly Performance Reports</h1>
