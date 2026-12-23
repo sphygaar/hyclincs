@@ -7,12 +7,13 @@ import Modal from "@/components/Modal";
 import { Icon } from "@/components/Icons";
 
 const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
-const COUNTRIES = ["United States", "Canada", "United Kingdom", "Ireland", "Australia", "New Zealand", "India", "United Arab Emirates", "Other"];
+// The audit is currently offered in the USA only.
+const COUNTRIES = ["United States"];
 
 export default function FreeAudit() {
   const router = useRouter();
   const [done, setDone] = useState(false);
-  const [f, setF] = useState({ practice: "", website: "", city: "", state: "", postal: "", country: "", services: "", fullName: "", email: "", phone: "", bookCall: false });
+  const [f, setF] = useState({ practice: "", website: "", city: "", state: "", postal: "", country: "United States", services: "", fullName: "", email: "", phone: "", bookCall: false });
   const submit = () => {
     const form = document.getElementById("audit-form") as HTMLElement | null;
     const fields = Array.from(form?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea") ?? []);
@@ -79,7 +80,7 @@ export default function FreeAudit() {
                 </div>
                 <div className="content-stretch flex flex-col items-start pt-[6px] relative shrink-0 w-[456px]">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4d6559] text-[15px] w-[456px]">
-                    Yes. The visibility audit is free, with no obligation. If you sign up through the Leixir Group or Dental Infinity, the marketing program is also free to you.
+                    Yes. The visibility audit is free, with no obligation. If you sign up through the Leixir Group, the marketing program is also free to you.
                   </p>
                 </div>
               </div>
@@ -168,7 +169,7 @@ export default function FreeAudit() {
                     </p>
                   </div>
                   <div className="content-stretch flex flex-col items-start pt-[5px] relative shrink-0 w-full">
-                    <div className="relative w-full"><select className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e] appearance-none pr-[32px]" name="country" value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })} required><option value="">Choose a country</option>{COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}</select><Icon name="chevR" className="pointer-events-none absolute right-[12px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 rotate-90 text-[#586f63]" /></div>
+                    <div className="relative w-full"><select className="bg-[#fafcfb] border border-[#cdded2] border-solid rounded-[9px] px-[12px] py-[9px] h-[43px] w-full font-inter text-[14px] leading-[21px] text-[#152b23] placeholder:text-[#61796d] outline-none focus:border-[#5eaf8e] appearance-none pr-[32px]" name="country" value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })} required>{COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}</select><Icon name="chevR" className="pointer-events-none absolute right-[12px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 rotate-90 text-[#586f63]" /></div>
                   </div>
                 </div>
                 <div className="col-[1/span_2] content-stretch flex flex-col items-start justify-self-stretch relative row-5 self-stretch shrink-0">

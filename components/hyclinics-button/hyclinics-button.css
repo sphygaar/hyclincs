@@ -1,0 +1,132 @@
+@font-face {
+  font-family: "HyClinics Inter";
+  src: url("./inter-latin-500-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.hc-button {
+  --hc-ink: #0e1a16;
+  --hc-white: #fff;
+  --hc-mint: #5faf90;
+  --hc-footer-gradient:
+    radial-gradient(ellipse at 95% 3%, #c4dad4 8%, #b9d6ce 22%, transparent 49%),
+    radial-gradient(ellipse at 48% 83%, #3d805f 11%, transparent 69%),
+    linear-gradient(178deg, #afd0c5 1%, #70ad97 29%, #5d9b7d 79%, #6b9e8b);
+  --hc-rest-fill: var(--hc-white);
+  --hc-rest-ink: var(--hc-ink);
+  --hc-rest-stroke: transparent;
+  --hc-hover-fill: var(--hc-mint);
+  --hc-hover-start-fill: #4b9071;
+  --hc-hover-stroke: transparent;
+  --hc-pressed-fill: var(--hc-ink);
+  --hc-pressed-stroke: transparent;
+
+  appearance: none;
+  background: var(--hc-rest-fill);
+  border: 1px solid var(--hc-rest-stroke);
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: var(--hc-rest-ink);
+  cursor: pointer;
+  display: inline-grid;
+  font: 500 15px/18px var(--font-inter, "HyClinics Inter"), system-ui, sans-serif;
+  isolation: isolate;
+  letter-spacing: 0;
+  margin: 0;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  overflow: hidden;
+  padding: 10px 23px;
+  place-items: center;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: none;
+}
+
+.hc-button[data-variant="secondary"] {
+  --hc-rest-fill: transparent;
+  --hc-rest-ink: var(--hc-white);
+  --hc-rest-stroke: #aedfc5;
+  --hc-hover-stroke: #a6e7c8;
+}
+
+.hc-button[data-variant="black"] {
+  --hc-rest-fill: var(--hc-black-fill, var(--hc-ink));
+  --hc-rest-ink: var(--hc-white);
+}
+
+.hc-button[data-surface="dark"],
+.hc-button[data-variant="black"] {
+  --hc-hover-fill: var(--hc-footer-gradient);
+  --hc-hover-start-fill: #3d805f;
+  --hc-pressed-fill: var(--hc-mint);
+}
+
+.hc-button[data-surface="dark"][data-variant="secondary"] {
+  --hc-rest-stroke: #c5d1cd;
+  --hc-hover-stroke: #bdd5cd;
+  --hc-pressed-stroke: #acdac9;
+}
+
+.hc-button__label {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hc-button:hover:not(:active, :disabled, [aria-disabled="true"]) {
+    background: var(--hc-hover-fill);
+    border-color: var(--hc-hover-stroke);
+    color: var(--hc-white);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hc-button:hover:not(:active, :disabled, [aria-disabled="true"]) {
+    background: var(--hc-hover-start-fill);
+  }
+
+  .hc-button:hover:not(:active, :disabled, [aria-disabled="true"])::before,
+  .hc-button:hover:not(:active, :disabled, [aria-disabled="true"])::after {
+    animation: hc-button-sweep 410ms cubic-bezier(.24,.74,.3,1) both;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+
+  .hc-button:hover:not(:active, :disabled, [aria-disabled="true"])::before {
+    background: #b9d8cc;
+    opacity: .48;
+  }
+
+  .hc-button:hover:not(:active, :disabled, [aria-disabled="true"])::after {
+    animation-delay: 38ms;
+    background: var(--hc-hover-fill);
+  }
+}
+
+@keyframes hc-button-sweep {
+  from { clip-path: ellipse(0% 0% at 50% 114%); }
+  to { clip-path: ellipse(110% 165% at 50% 114%); }
+}
+
+/* Pressed colors apply immediately. The hover animation is excluded while pressed. */
+.hc-button:not(:disabled,[aria-disabled="true"]):active {
+  background: var(--hc-pressed-fill);
+  border-color: var(--hc-pressed-stroke);
+  color: var(--hc-white);
+}
+
+.hc-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--hc-ink);
+  outline: 2px solid var(--hc-white);
+  outline-offset: 2px;
+}

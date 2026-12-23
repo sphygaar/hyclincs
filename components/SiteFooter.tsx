@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./SiteNav";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 const cols = [
   { title: "Explore", links: [["Services", "/services"], ["About Us", "/about"], ["FAQs", "/faq"], ["Free Audit", "/free-audit"], ["Leixir", "/leixir"]] },
@@ -16,8 +17,8 @@ export default function SiteFooter() {
             <Logo />
             <p className="mt-[8px] font-inter text-[16px] text-[#c1d5cc]">Good care deserves to be found.</p>
             <div className="mt-[20px] flex gap-[8px]">
-              <Link href="/free-audit" className="flex h-[38px] items-center rounded-full bg-[#fbfdfc] px-[15px] font-inter text-[13px] font-medium text-[#0f1a16]">Free Audit</Link>
-              <Link href="/contact" className="flex h-[38px] items-center rounded-full border border-[#668478] px-[15px] font-inter text-[13px] font-medium text-white">Get in touch</Link>
+              <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+              <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
             </div>
           </div>
           {cols.map((c) => (

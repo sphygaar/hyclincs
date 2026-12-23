@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 import Link from "next/link";
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -33,7 +34,11 @@ export function NavPill() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
   const cls = (href: string) =>
-    `w-[96px] text-center font-inter text-[15px] leading-[20px] text-white ${isActive(path, href) ? "font-bold underline" : "font-medium"}`;
+    `group w-[96px] text-center font-inter text-[15px] leading-[20px] text-white ${isActive(path, href) ? "font-bold" : "font-medium"}`;
+  const ul = (href: string) => (
+    <span className={`absolute -bottom-[4px] left-0 h-[1.5px] w-full origin-left rounded-full bg-white transition-transform duration-300 ease-out group-hover:scale-x-100 ${isActive(path, href) ? "scale-x-100" : "scale-x-0"}`} />
+  );
+  const label = (href: string, text: string) => <span className="relative inline-block">{text}{ul(href)}</span>;
   const mcls = (href: string) =>
     `block rounded-[14px] px-[16px] py-[14px] font-inter text-[17px] text-white ${isActive(path, href) ? "bg-white/15 font-bold" : "font-medium"}`;
   const all = [{ href: "/services", label: "Services" }, ...links];
@@ -42,16 +47,12 @@ export function NavPill() {
       {/* Desktop pill */}
       <nav className="relative z-30 hidden h-[62px] items-center gap-[26px] rounded-[32px] bg-[#0f1a1687] pl-[24px] pr-[14px] backdrop-blur-sm lg:flex">
         <Logo className="w-[160px]" />
-        <Link href="/services" className={cls("/services")}>Services</Link>
+        <Link href="/services" className={cls("/services")}>{label("/services", "Services")}</Link>
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className={cls(l.href)}>{l.label}</Link>
+          <Link key={l.href} href={l.href} className={cls(l.href)}>{label(l.href, l.label)}</Link>
         ))}
-        <Link href="/contact" className={`flex h-[48px] min-w-[112px] items-center justify-center rounded-full border px-[24px] font-inter text-[15px] font-medium text-white ${(isActive(path, "/contact") || isActive(path, "/book-a-call")) ? "border-black bg-black" : "border-[#c1d5cc]"}`}>
-          Get in touch
-        </Link>
-        <Link href="/free-audit" className={`flex h-[48px] min-w-[112px] items-center justify-center rounded-full px-[24px] font-inter text-[15px] font-medium ${isActive(path, "/free-audit") ? "bg-[#0f1a16] text-white" : "bg-white text-[#0f1a16]"}`}>
-          Free Audit
-        </Link>
+        <HyClinicsButton href="/contact" variant={isActive(path, "/contact") || isActive(path, "/book-a-call") ? "black" : "secondary"}>Get in touch</HyClinicsButton>
+        <HyClinicsButton href="/free-audit" variant={isActive(path, "/free-audit") ? "black" : "primary"}>Free Audit</HyClinicsButton>
       </nav>
 
       {/* Tablet / mobile bar with hamburger */}
@@ -76,8 +77,8 @@ export function NavPill() {
               <Link key={l.href} href={l.href} className={mcls(l.href)}>{l.label}</Link>
             ))}
             <div className="mt-[8px] flex gap-[8px] p-[6px]">
-              <Link href="/contact" className="flex h-[48px] flex-1 items-center justify-center rounded-full border border-[#c1d5cc] font-inter text-[15px] font-medium text-white">Get in touch</Link>
-              <Link href="/free-audit" className="flex h-[48px] flex-1 items-center justify-center rounded-full bg-white font-inter text-[15px] font-medium text-[#0f1a16]">Free Audit</Link>
+              <HyClinicsButton href="/contact" variant="secondary" className="flex-1">Get in touch</HyClinicsButton>
+              <HyClinicsButton href="/free-audit" className="flex-1">Free Audit</HyClinicsButton>
             </div>
           </div>
         )}

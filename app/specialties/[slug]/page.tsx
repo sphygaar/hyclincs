@@ -7,6 +7,7 @@ import ServiceFaq from "@/components/ServiceFaq";
 import type faqData from "@/lib/service-faqs.json";
 import { Icon } from "@/components/Icons";
 import { specialties } from "@/lib/specialties";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 export function generateStaticParams() {
   return specialties.map(s => ({
     slug: s.slug
@@ -52,7 +53,7 @@ export default async function SpecialtyPage({
               <div className="mt-[26px] flex flex-col gap-[10px] font-inter text-[17px] leading-[28px]">
                 {s.lead.map(p => <p key={p}>{p}</p>)}
               </div>
-              <Link href="/free-audit" className="mt-[34px] inline-flex h-[48px] items-center rounded-full bg-white px-[24px] font-inter text-[15px] font-medium text-[#0f1a16]">Free Audit</Link>
+              <div className="mt-[34px]"><HyClinicsButton href="/free-audit">Free Audit</HyClinicsButton></div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.img} alt={s.alt} className="mt-[44px] ml-[0px] h-[334px] w-[559px] shrink-0 rounded-[24px] border border-white/70 object-cover" />
@@ -107,7 +108,7 @@ export default async function SpecialtyPage({
       <section className="mx-auto w-full max-w-[1249px] pb-[60px]">
         <div className="flex items-center justify-between rounded-[14px] bg-gradient-to-r from-[#5fa08a] to-[#3d7a5e] px-[32px] py-[30px] text-white">
           <p className="max-w-[700px] font-manrope text-[28px] font-semibold leading-[32px]">{s.cta}</p>
-          <Link href="/free-audit" className="flex h-[46px] items-center rounded-full bg-[#0f1a16] px-[22px] font-inter text-[14px] font-medium text-white">Get your free visibility report <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></Link>
+          <HyClinicsButton href="/free-audit" variant="black">Get your free visibility report <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /></HyClinicsButton>
         </div>
       </section>
       <SiteFooter />

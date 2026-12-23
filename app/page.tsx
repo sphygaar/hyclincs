@@ -2,6 +2,12 @@ import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { NavPill } from "@/components/SiteNav";
 import ServiceFaq from "@/components/ServiceFaq";
+import LocalVisibilityAnimation from "@/components/motion/LocalVisibilityAnimation";
+import PatientQuestionMotion from "@/components/motion/PatientQuestionMotion";
+import WhyItWorksMotion from "@/components/motion/WhyItWorksMotion";
+import ServiceScrollMotion from "@/components/motion/ServiceScrollMotion";
+import ComparisonMotion from "@/components/motion/ComparisonMotion";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 /*fullbleed*/
 const img01FreeAiVisibilityAudit = "/assets/7cbe2129612ea5a0.png";
 const imgImageAYoungWomanUsesGoogleToLookForANearbyDentalClinic = "/assets/5ce926083dff1c6b.png";
@@ -125,11 +131,7 @@ function Homepage() {
             <p className="[word-break:break-word] font-inter font-normal leading-[28px] not-italic relative shrink-0 text-[19px] text-[color:var(--white,white)] tracking-[-1.9%] w-[166px]" data-node-id="554:10801">
               yourpractice.co.us
             </p>
-            <Link href="/free-audit" className="contents"><div className="bg-[var(--hyclinics-white,white)] content-stretch cursor-pointer flex h-[48px] items-center justify-end min-w-[112px] px-[24px] max-lg:h-[48px]! relative rounded-[999px] shrink-0" data-node-id="554:10802" data-name="Button">
-              <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative shrink-0 text-[15px] text-[color:var(--hyclinics-forest,#0f1a16)] whitespace-nowrap" data-node-id="I554:10802;64:3066">
-                Free Audit
-              </p>
-            </div></Link>
+            <HyClinicsButton href="/free-audit" className="shrink-0">Free Audit</HyClinicsButton>
           </div>
           <p className="[word-break:break-word] font-inter font-normal leading-[28px] not-italic relative shrink-0 text-[19px] text-[color:var(--white,white)] text-center tracking-[-1.9%] w-[678px] mb-auto" data-node-id="554:10803">
             Get your free online visibility report within three business days. No obligation.
@@ -148,162 +150,7 @@ function Homepage() {
           </p>
         </div>
         <div className="content-stretch flex flex-col gap-[23px] h-[533px] items-center relative shrink-0 w-[1237px]" data-node-id="554:10808">
-          <div className="h-[441px] overflow-clip relative shrink-0 w-[873px]" data-node-id="554:10809" data-name="Hyclinics - Local Visibility">
-            <div className="absolute contents inset-0" data-node-id="554:10810" data-name="layer-2">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer2} />
-              <div className="absolute inset-[7.07%_24.61%_1.41%_22.97%]" data-node-id="554:10812" data-name="layer-3">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer3} />
-              </div>
-              <div className="absolute contents inset-[19.8%_6.01%_13.94%_6.49%]" data-node-id="554:10815" data-name="layer-6">
-                <div className="absolute inset-[59.6%_88.95%_37.58%_6.49%]" data-node-id="554:10816" data-name="layer-7">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer7} />
-                </div>
-                <div className="absolute inset-[66.26%_86.34%_29.49%_8.14%]" data-node-id="554:10818" data-name="layer-8">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer8} />
-                </div>
-                <div className="absolute inset-[68.89%_76.07%_26.06%_15.5%]" data-node-id="554:10820" data-name="layer-9">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer9} />
-                </div>
-                <div className="absolute inset-[75.96%_73.45%_20.81%_21.51%]" data-node-id="554:10822" data-name="layer-10">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer10} />
-                </div>
-                <div className="absolute inset-[73.33%_63.95%_24.04%_32.17%]" data-node-id="554:10824" data-name="layer-11">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer11} />
-                </div>
-                <div className="absolute inset-[72.93%_22.38%_23.03%_72.87%]" data-node-id="554:10826" data-name="layer-12">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer12} />
-                </div>
-                <div className="absolute inset-[70.51%_15.02%_26.46%_80.33%]" data-node-id="554:10828" data-name="layer-13">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer13} />
-                </div>
-                <div className="absolute inset-[67.27%_10.76%_29.7%_85.27%]" data-node-id="554:10830" data-name="layer-14">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer14} />
-                </div>
-                <div className="absolute inset-[63.84%_6.01%_34.14%_90.5%]" data-node-id="554:10832" data-name="layer-15">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer15} />
-                </div>
-                <div className="absolute inset-[23.43%_73.74%_59.8%_21.32%]" data-node-id="554:10834" data-name="layer-16">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer16} />
-                </div>
-                <div className="absolute inset-[30.1%_65.79%_55.35%_29.65%]" data-node-id="554:10863" data-name="layer-17">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer17} />
-                </div>
-                <div className="absolute inset-[19.8%_59.79%_64.04%_35.27%]" data-node-id="554:10892" data-name="layer-18">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer18} />
-                </div>
-                <div className="absolute inset-[22.02%_33.53%_61.82%_61.24%]" data-node-id="554:10926" data-name="layer-19">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer19} />
-                </div>
-                <div className="absolute inset-[34.55%_45.06%_53.74%_50.87%]" data-node-id="554:10955" data-name="layer-20">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer20} />
-                </div>
-                <div className="absolute inset-[40.61%_71.12%_48.48%_25.19%]" data-node-id="554:10979" data-name="layer-21">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer21} />
-                </div>
-                <div className="absolute inset-[34.95%_77.81%_39.39%_15.79%]" data-node-id="554:11003" data-name="layer-22">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer22} />
-                </div>
-                <div className="absolute inset-[49.09%_82.75%_33.74%_10.37%]" data-node-id="554:11047" data-name="layer-23">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer23} />
-                </div>
-                <div className="absolute inset-[60.61%_78.59%_30.71%_15.89%]" data-node-id="554:11081" data-name="layer-24">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer24} />
-                </div>
-                <div className="absolute inset-[57.98%_66.86%_26.06%_27.81%]" data-node-id="554:11085" data-name="layer-25">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer25} />
-                </div>
-                <div className="absolute inset-[76.16%_63.76%_19.19%_32.66%]" data-node-id="554:11119" data-name="layer-26">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer26} />
-                </div>
-                <div className="absolute inset-[71.11%_54.46%_15.56%_40.6%]" data-node-id="554:11123" data-name="layer-27">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer27} />
-                </div>
-                <div className="absolute inset-[69.49%_44.28%_15.35%_50.97%]" data-node-id="554:11152" data-name="layer-28">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer28} />
-                </div>
-                <div className="absolute inset-[79.19%_49.52%_13.94%_46.8%]" data-node-id="554:11186" data-name="layer-29">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer29} />
-                </div>
-                <div className="absolute inset-[62.22%_29.75%_21.62%_64.92%]" data-node-id="554:11190" data-name="layer-30">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer30} />
-                </div>
-                <div className="absolute inset-[44.44%_25.78%_33.94%_68.9%]" data-node-id="554:11224" data-name="layer-31">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer31} />
-                </div>
-                <div className="absolute inset-[44.04%_13.08%_44.44%_81.4%]" data-node-id="554:11268" data-name="layer-32">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer32} />
-                </div>
-                <div className="absolute inset-[28.69%_18.12%_44.04%_74.9%]" data-node-id="554:11272" data-name="layer-33">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer33} />
-                </div>
-                <div className="absolute inset-[55.96%_19.38%_35.35%_75.1%]" data-node-id="554:11316" data-name="layer-34">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer34} />
-                </div>
-                <div className="absolute inset-[47.07%_14.34%_30.91%_79.55%]" data-node-id="554:11320" data-name="layer-35">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer35} />
-                </div>
-                <div className="absolute inset-[55.15%_8.82%_36.16%_85.47%]" data-node-id="554:11359" data-name="layer-36">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer36} />
-                </div>
-                <div className="absolute inset-[65.86%_20.35%_28.28%_75.39%]" data-node-id="554:11363" data-name="layer-37">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer37} />
-                </div>
-              </div>
-              <div className="absolute inset-[7.07%_24.61%_1.41%_22.97%]" data-node-id="554:11367" data-name="layer-38">
-                <div className="absolute inset-[-0.25%_-0.22%]">
-                  <img alt="" className="block max-w-none size-full" src={imgLayer38} />
-                </div>
-              </div>
-              <div className="absolute contents inset-[34.14%_31.01%_29.7%_26.16%]" data-node-id="554:11370" data-name="layer-41">
-                <div className="absolute inset-[44.13%_52.91%_45.66%_26.16%]" data-node-id="554:11371" data-name="layer-42">
-                  <div className="absolute inset-[-1.99%_-0.49%_-2%_-0.49%]">
-                    <img alt="" className="block max-w-none size-full" src={imgLayer42} />
-                  </div>
-                </div>
-                <div className="absolute inset-[37.58%_50.97%_48.48%_43.12%]" data-node-id="554:11373" data-name="layer-43">
-                  <div className="absolute inset-[-1.46%_-1.74%]">
-                    <img alt="" className="block max-w-none size-full" src={imgLayer43} />
-                  </div>
-                </div>
-                <div className="absolute inset-[54.92%_53.68%_35.35%_38.57%]" data-node-id="554:11375" data-name="layer-44">
-                  <div className="absolute inset-[-2.1%_-1.33%]">
-                    <img alt="" className="block max-w-none size-full" src={imgLayer44} />
-                  </div>
-                </div>
-                <div className="absolute inset-[34.14%_31.01%_48.28%_52.42%]" data-node-id="554:11377" data-name="layer-45">
-                  <div className="absolute inset-[-1.16%_-0.62%]">
-                    <img alt="" className="block max-w-none size-full" src={imgLayer45} />
-                  </div>
-                </div>
-                <div className="absolute inset-[47.68%_39.44%_45.66%_53.2%]" data-node-id="554:11379" data-name="layer-46">
-                  <div className="absolute inset-[-3.06%_-1.4%]">
-                    <img alt="" className="block max-w-none size-full" src={imgLayer46} />
-                  </div>
-                </div>
-                <div className="absolute inset-[57.98%_40.12%_29.7%_53.39%]" data-node-id="554:11381" data-name="layer-47">
-                  <div className="absolute inset-[-1.66%_-1.59%]">
-                    <img alt="" className="block max-w-none size-full" src={imgLayer47} />
-                  </div>
-                </div>
-              </div>
-              <div className="absolute inset-[31.52%_29.26%_25.45%_24.42%]" data-node-id="554:11383" data-name="layer-48">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer48} />
-              </div>
-              <div className="absolute inset-[49.7%_43.6%_33.94%_43.6%]" data-node-id="554:11408" data-name="layer-61">
-                <div className="absolute inset-[-1%_0_0_0]">
-                  <img alt="" className="block max-w-none size-full" src={imgLayer61} />
-                </div>
-              </div>
-              <div className="absolute contents inset-[4.44%_44.96%_70.71%_45.06%]" data-node-id="554:11426" data-name="layer-65">
-                <div className="absolute inset-[4.44%_44.96%_88.89%_45.06%]" data-node-id="554:11427" data-name="layer-66">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer66} />
-                </div>
-                <div className="absolute inset-[22.63%_44.96%_70.71%_45.35%]" data-node-id="554:11430" data-name="layer-68">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLayer68} />
-                </div>
-              </div>
-            </div>
-          </div>
+          <LocalVisibilityAnimation />
           <p className="[word-break:break-word] capitalize font-inter font-medium h-[48px] leading-[34px] not-italic relative shrink-0 text-[#3e8269] text-[40px] text-center w-[981px]" data-node-id="554:11433">
             We focus on the 3-5 miles around you.
           </p>
@@ -399,7 +246,7 @@ function Homepage() {
       </div></div>
       <div className="relative w-full shrink-0 mb-[-1px] shrink-0" style={{
       backgroundImage: "linear-gradient(180.00000772507713deg, rgb(51, 120, 92) 2%, rgb(87, 147, 111) 24.237%, rgb(119, 180, 164) 48.558%, rgb(196, 217, 212) 61.241%, rgb(255, 255, 255) 97.115%)"
-    }}><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col gap-[34px] h-[851px] items-center justify-center px-[96px] py-[76px]" data-node-id="554:11468" data-name="03 · What patients ask">
+    }}><div id="patient-questions" className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col gap-[34px] h-[851px] items-center justify-center px-[96px] py-[76px]" data-node-id="554:11468" data-name="03 · What patients ask">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[26px] items-start relative shrink-0 w-full" data-node-id="554:11469" data-name="Section heading">
           <p className="font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[24px] text-[color:var(--sage,#c1d5cc)] tracking-[9%] w-[1248px]" data-node-id="554:11470">
             WHAT YOUR PATIENTS ARE ASKING
@@ -409,7 +256,7 @@ function Homepage() {
           </p>
         </div>
         <div className="content-stretch flex gap-[var(--spacing-8,32px)] h-[538.094px] items-start p-[44px] relative shrink-0 w-[1248px]" data-node-id="554:11472" data-name="Main Content - HyClinics · Google Search and AI Assistant (HyClinics · Google Search and AI Assistant)">
-          <div className="bg-[#fcfdfc] border border-[#d8e7df] border-solid content-stretch flex flex-[562_0_0] flex-col h-full items-start min-w-px overflow-clip relative rounded-[16px] shadow-[0px_9px_20px_0px_#1d41300d]" data-node-id="554:11473" data-name="Article - Google Search screen">
+          <div className="bg-[#fcfdfc] border border-[#d8e7df] border-solid content-stretch flex flex-[562_0_0] flex-col h-full items-start min-w-px overflow-clip relative rounded-[16px] shadow-[0px_9px_20px_0px_#1d41300d]" data-node-id="554:11473" data-patient-screen="google" data-name="Article - Google Search screen">
             <div className="bg-[#e2ece6] border-[#d8e5dd] border-b border-solid content-stretch flex items-center justify-between pt-[10px] px-[15px] relative shrink-0 w-full" data-node-id="554:11474" data-name="Container">
               <div className="bg-[#f9fbf9] content-stretch flex flex-col items-start px-[15px] py-[7px] relative rounded-tl-[7px] rounded-tr-[7px] shrink-0" data-node-id="554:11475" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-normal leading-[18px] not-italic relative shrink-0 text-[#435b4e] text-[12px] whitespace-nowrap" data-node-id="554:11476">
@@ -456,11 +303,11 @@ function Homepage() {
                       </p>
                     </div>
                     <div className="content-stretch flex flex-[409_0_0] flex-col items-start min-w-px relative" data-node-id="554:11495" data-name="Paragraph">
-                      <p className="[word-break:break-word] font-inter font-bold leading-[22.1px] not-italic relative shrink-0 text-[#182a22] text-[17px] tracking-[-0.2px] whitespace-nowrap" data-node-id="554:11496">
+                      <p className="[word-break:break-word] font-inter font-bold leading-[22.1px] not-italic relative shrink-0 text-[#182a22] text-[17px] tracking-[-0.2px] whitespace-nowrap" data-node-id="554:11496" data-patient-prompt>
                         Who is the best orthodontist near me?
                       </p>
                     </div>
-                    <div className="bg-[#285c45] content-stretch flex items-center justify-center relative rounded-[7px] shrink-0 size-[32px]" data-node-id="554:11497" data-name="Text">
+                    <div className="bg-[#285c45] content-stretch flex items-center justify-center relative rounded-[7px] shrink-0 size-[32px]" data-node-id="554:11497" data-patient-send data-name="Text">
                       <p className="[word-break:break-word] font-inter font-normal leading-[18px] not-italic relative shrink-0 text-[18px] text-[color:var(--color-text-secondary,white)] whitespace-nowrap" data-node-id="554:11498">
                         <Icon name="arrowRight" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                       </p>
@@ -468,7 +315,7 @@ function Homepage() {
                   </div>
                 </div>
               </div>
-              <div className="content-stretch flex flex-col gap-[5px] items-start relative shrink-0 w-full" data-node-id="554:11499" data-name="Container">
+              <div className="content-stretch flex flex-col gap-[5px] items-start relative shrink-0 w-full" data-node-id="554:11499" data-patient-result data-name="Container">
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11500" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[16.5px] not-italic relative shrink-0 text-[#416454] text-[11px] tracking-[0.9px] uppercase whitespace-nowrap" data-node-id="554:11501">
                     Suggested searches
@@ -485,7 +332,7 @@ function Homepage() {
                   </p>
                 </div>
               </div>
-              <div className="bg-[#f2f6f3] border border-[#e2ebe4] border-solid content-stretch flex flex-col items-start px-[15px] py-[13px] relative rounded-[9px] shrink-0 w-full" data-node-id="554:11506" data-name="Container">
+              <div className="bg-[#f2f6f3] border border-[#e2ebe4] border-solid content-stretch flex flex-col items-start px-[15px] py-[13px] relative rounded-[9px] shrink-0 w-full" data-node-id="554:11506" data-patient-result data-name="Container">
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11507" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[16.5px] not-italic relative shrink-0 text-[#416454] text-[11px] tracking-[0.9px] uppercase whitespace-nowrap" data-node-id="554:11508">
                     Clinic near me
@@ -511,7 +358,7 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="bg-[#fcfdfc] border border-[#d8e7df] border-solid content-stretch flex flex-[562_0_0] flex-col h-full items-start min-w-px overflow-clip relative rounded-[16px] shadow-[0px_9px_20px_0px_#1d41300d]" data-node-id="554:11516" data-name="Article - AI Assistant screen">
+          <div className="bg-[#fcfdfc] border border-[#d8e7df] border-solid content-stretch flex flex-[562_0_0] flex-col h-full items-start min-w-px overflow-clip relative rounded-[16px] shadow-[0px_9px_20px_0px_#1d41300d]" data-node-id="554:11516" data-patient-screen="ai" data-name="Article - AI Assistant screen">
             <div className="bg-[#e2ece6] border-[#d8e5dd] border-b border-solid content-stretch flex items-center justify-between pt-[10px] px-[15px] relative shrink-0 w-full" data-node-id="554:11517" data-name="Container">
               <div className="bg-[#f9fbf9] content-stretch flex flex-col items-start px-[15px] py-[7px] relative rounded-tl-[7px] rounded-tr-[7px] shrink-0" data-node-id="554:11518" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-normal leading-[18px] not-italic relative shrink-0 text-[#435b4e] text-[12px] whitespace-nowrap" data-node-id="554:11519">
@@ -558,11 +405,11 @@ function Homepage() {
                       </p>
                     </div>
                     <div className="content-stretch flex flex-[409_0_0] flex-col items-start min-w-px relative" data-node-id="554:11538" data-name="Paragraph">
-                      <p className="[word-break:break-word] font-inter font-bold leading-[22.1px] not-italic relative shrink-0 text-[#182a22] text-[17px] tracking-[-0.2px] whitespace-nowrap" data-node-id="554:11539">
+                      <p className="[word-break:break-word] font-inter font-bold leading-[22.1px] not-italic relative shrink-0 text-[#182a22] text-[17px] tracking-[-0.2px] whitespace-nowrap" data-node-id="554:11539" data-patient-prompt>
                         Which dental clinic is best nearby?
                       </p>
                     </div>
-                    <div className="bg-[#285c45] content-stretch flex items-center justify-center relative rounded-[7px] shrink-0 size-[32px]" data-node-id="554:11540" data-name="Text">
+                    <div className="bg-[#285c45] content-stretch flex items-center justify-center relative rounded-[7px] shrink-0 size-[32px]" data-node-id="554:11540" data-patient-send data-name="Text">
                       <p className="[word-break:break-word] font-inter font-normal leading-[18px] not-italic relative shrink-0 text-[18px] text-[color:var(--color-text-secondary,white)] whitespace-nowrap" data-node-id="554:11541">
                         <Icon name="arrowUp" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                       </p>
@@ -571,7 +418,7 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative w-[510px]" data-node-id="554:11542" data-name="Container:align">
-                <div className="bg-[#f2f6f3] border border-[#e2ebe4] border-solid content-stretch flex flex-col items-start px-[15px] py-[13px] relative rounded-[9px] shrink-0 w-full" data-node-id="554:11543" data-name="Container">
+                <div className="bg-[#f2f6f3] border border-[#e2ebe4] border-solid content-stretch flex flex-col items-start px-[15px] py-[13px] relative rounded-[9px] shrink-0 w-full" data-node-id="554:11543" data-patient-result data-name="Container">
                   <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11544" data-name="Paragraph">
                     <p className="[word-break:break-word] font-inter font-bold leading-[16.5px] not-italic relative shrink-0 text-[#416454] text-[11px] tracking-[0.9px] uppercase whitespace-nowrap" data-node-id="554:11545">
                       Expected answer
@@ -1000,7 +847,7 @@ function Homepage() {
           </div>
         </div>
       </div></div>
-      <div className="relative w-full shrink-0 bg-[var(--color-action-secondary-hover-bg,white)] mb-[-1px] overflow-clip shrink-0"><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col h-[918px] items-start pb-[96px] pt-[76px] px-[96px]" data-node-id="554:11721" data-name="Main Content - Services (Hyclinics · Services)">
+      <div className="relative w-full shrink-0 bg-[var(--color-action-secondary-hover-bg,white)] mb-[-1px] overflow-clip shrink-0"><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col items-start pb-[96px] pt-[76px] px-[96px]" data-node-id="554:11721" data-name="Main Content - Services (Hyclinics · Services)">
         <div className="content-stretch flex flex-col gap-[26px] items-start relative shrink-0 w-full" data-node-id="554:11722" data-name="Header">
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11723" data-name="Paragraph">
             <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[24px] text-[color:var(--seafoam,#5eaf8e)] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:11724">
@@ -1018,9 +865,11 @@ function Homepage() {
             </p>
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-[66px] items-start pt-[62px] relative shrink-0 w-full" data-node-id="554:11729" data-name="Container">
-          <div className="content-stretch flex gap-[66px] items-center relative shrink-0" data-node-id="554:11730" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11731" data-name="Container">
+        <div id="homepage-service-scroll" data-service-rail className="content-stretch flex flex-col gap-[66px] items-start pt-[62px] relative shrink-0 w-full" data-node-id="554:11729" data-name="Container">
+          <div data-service-stage className="flex w-full flex-col gap-[66px]">
+            <div data-service-shell aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid h-[537px] rounded-[14px] w-[755px]" />
+          <div data-service-step className="content-stretch flex gap-[66px] items-center relative shrink-0" data-node-id="554:11730" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11731" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:11732" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11733">
                   01
@@ -1085,7 +934,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:11759" data-name="Dental SEO browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:11759" data-name="Dental SEO browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:11760" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:11761" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11762">
@@ -1107,17 +956,17 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:11770" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11771" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11771" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:11772">
                     Search visibility
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:11773" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:11773" data-name="Heading 3">
                   <Link href="/services/dental-seo" className="contents"><p className="[word-break:break-word] font-inter font-bold leading-[37px] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11774">
                     Dental SEO
                   </p></Link>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:11775" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:11775" data-name="Container:margin">
                   <div className="gap-x-[13px] gap-y-[13px] grid grid-cols-[__392.58px_297.41px] grid-rows-[_297px] relative shrink-0 w-full" data-node-id="554:11776" data-name="Container">
                     <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dce8df] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch p-[15px] relative rounded-[11px] row-1 self-stretch shrink-0" data-node-id="554:11777" data-name="Container">
                       <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11778" data-name="Heading 4">
@@ -1210,8 +1059,8 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:11817" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11818" data-name="Container">
+          <div data-service-step className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:11817" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11818" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:11819" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11820">
                   02
@@ -1276,7 +1125,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:11846" data-name="Google Business Profile browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:11846" data-name="Google Business Profile browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:11847" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:11848" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11849">
@@ -1298,17 +1147,17 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:11857" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11858" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11858" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:11859">
                     Practice listing
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:11860" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:11860" data-name="Heading 3">
                   <p className="[word-break:break-word] font-inter font-bold leading-[37px] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11861">
                     Google Business Profile
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:11862" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:11862" data-name="Container:margin">
                   <div className="gap-x-[13px] gap-y-[13px] grid grid-cols-[__392.58px_297.41px] grid-rows-[_293px] relative shrink-0 w-full" data-node-id="554:11863" data-name="Container">
                     <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dce8df] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch p-[15px] relative rounded-[11px] row-1 self-stretch shrink-0" data-node-id="554:11864" data-name="Container">
                       <div className="h-[109px] relative rounded-[6px] shrink-0 w-full" data-node-id="554:11865" data-name="Image - Dental clinic practice photo">
@@ -1434,8 +1283,8 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:11914" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11915" data-name="Container">
+          <div data-service-step className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:11914" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11915" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:11916" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11917">
                   03
@@ -1498,7 +1347,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:11943" data-name="Website Design & Development browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:11943" data-name="Website Design & Development browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:11944" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:11945" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11946">
@@ -1520,15 +1369,15 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:11954" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11955" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:11955" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:11956">
                     Practice website
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:11957" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:11957" data-name="Heading 3">
                   <p className="[word-break:break-word] font-inter font-bold leading-[37px] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11958">{`Website Design & Development`}</p>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:11959" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:11959" data-name="Container:margin">
                   <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dce8df] border-solid content-stretch flex flex-col items-start p-[12px] relative rounded-[11px] shrink-0 w-full" data-node-id="554:11960" data-name="Container">
                     <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="554:11961" data-name="Container">
                       <div className="content-stretch flex flex-col items-start relative shrink-0" data-node-id="554:11962" data-name="Bold Text">
@@ -1587,7 +1436,7 @@ function Homepage() {
                     </div>
                   </div>
                 </div>
-                <div className="content-stretch flex gap-[7px] h-[37px] items-start py-[var(--spacing-2,8px)] relative shrink-0 w-[703px]" data-node-id="554:11982" data-name="Container">
+                <div data-service-reveal className="content-stretch flex gap-[7px] h-[37px] items-start py-[var(--spacing-2,8px)] relative shrink-0 w-[703px]" data-node-id="554:11982" data-name="Container">
                   <div className="bg-[#e7f2ea] content-stretch flex flex-col items-start px-[var(--spacing-2,8px)] py-[4px] relative rounded-[12px] shrink-0" data-node-id="554:11983" data-name="Text">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#235e44] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11984">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" /> Mobile-ready
@@ -1607,8 +1456,8 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:11989" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11990" data-name="Container">
+          <div data-service-step className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:11989" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:11990" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:11991" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:11992">
                   04
@@ -1673,7 +1522,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12018" data-name="AI Search Visibility browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12018" data-name="AI Search Visibility browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:12019" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:12020" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12021">
@@ -1695,17 +1544,17 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:12029" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12030" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12030" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:12031">
                     AI discovery
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12032" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12032" data-name="Heading 3">
                   <Link href="/services/ai-search-visibility" className="contents"><p className="[word-break:break-word] font-inter font-bold leading-[37px] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12033">
                     AI Search Visibility
                   </p></Link>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12034" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12034" data-name="Container:margin">
                   <div className="gap-x-[13px] gap-y-[13px] grid grid-cols-[__392.58px_297.41px] grid-rows-[_240px] relative shrink-0 w-full" data-node-id="554:12035" data-name="Container">
                     <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dce8df] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch p-[15px] relative rounded-[11px] row-1 self-stretch shrink-0" data-node-id="554:12036" data-name="Container">
                       <div className="content-stretch flex gap-[var(--spacing-2,8px)] items-center relative shrink-0 w-full" data-node-id="554:12037" data-name="Container">
@@ -1807,8 +1656,8 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:12077" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:12078" data-name="Container">
+          <div data-service-step className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:12077" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:12078" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:12079" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12080">
                   05
@@ -1871,7 +1720,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12106" data-name="Local Listings & Visibility browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12106" data-name="Local Listings & Visibility browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:12107" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:12108" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12109">
@@ -1893,15 +1742,15 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:12117" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12118" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12118" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:12119">
                     Directory coverage
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12120" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12120" data-name="Heading 3">
                   <p className="[word-break:break-word] font-inter font-bold leading-[37px] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12121">{`Local Listings & Visibility`}</p>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12122" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12122" data-name="Container:margin">
                   <div className="gap-x-[13px] gap-y-[13px] grid grid-cols-[__392.58px_297.41px] grid-rows-[_283px] relative shrink-0 w-full" data-node-id="554:12123" data-name="Container">
                     <div className="bg-[#edf5ef] border border-[#dce8df] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch p-[15px] relative rounded-[11px] row-1 self-stretch shrink-0" data-node-id="554:12124" data-name="Container">
                       <div className="bg-[#d8eee0] grid grid-cols-[_44px] grid-rows-[_44px] relative rounded-[7px] shrink-0 size-[44px]" data-node-id="554:12125" data-name="Text">
@@ -2004,8 +1853,8 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:12166" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:12167" data-name="Container">
+          <div data-service-step className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:12166" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:12167" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:12168" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12169">
                   06
@@ -2070,7 +1919,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12195" data-name="Social Media Management browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12195" data-name="Social Media Management browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:12196" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:12197" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12198">
@@ -2092,17 +1941,17 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:12206" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12207" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12207" data-name="Paragraph">
                   <p className="[word-break:break-word] font-inter font-bold leading-[18px] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:12208">
                     Social content
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12209" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12209" data-name="Heading 3">
                   <Link href="/services/social-media-management" className="contents"><p className="[word-break:break-word] font-inter font-bold leading-[37px] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12210">
                     Social Media Management
                   </p></Link>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12211" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12211" data-name="Container:margin">
                   <div className="gap-x-[13px] gap-y-[13px] grid grid-cols-[__404.88px_285.11px] grid-rows-[_224px] relative shrink-0 w-full" data-node-id="554:12212" data-name="Container">
                     <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dce8df] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch p-[15px] relative rounded-[11px] row-1 self-stretch shrink-0" data-node-id="554:12213" data-name="Container">
                       <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12214" data-name="Heading 4">
@@ -2217,8 +2066,8 @@ function Homepage() {
               </div>
             </div>
           </div>
-          <div className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:12258" data-name="Section">
-            <div className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:12259" data-name="Container">
+          <div data-service-step className="border-[#e5ece7] border-solid border-t content-stretch flex gap-[66px] items-center pt-[48px] relative shrink-0" data-node-id="554:12258" data-name="Section">
+            <div data-service-copy className="content-stretch flex gap-[18px] items-start relative shrink-0 w-[428px]" data-node-id="554:12259" data-name="Container">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-[28px]" data-node-id="554:12260" data-name="Text">
                 <p className="[word-break:break-word] font-inter font-bold leading-[28px] not-italic relative shrink-0 text-[#24694d] text-[14px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12261">
                   07
@@ -2283,7 +2132,7 @@ function Homepage() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12287" data-name="Monthly Performance Reports browser visual">
+            <div data-service-screen aria-hidden="true" className="bg-[#fbfdfb] border border-[#c9dbd1] border-solid content-stretch flex flex-col h-[537px] items-start overflow-clip relative rounded-[14px] shrink-0 w-[755px]" data-node-id="554:12287" data-name="Monthly Performance Reports browser visual">
               <div className="bg-[#e3eee7] border-[#dce8e0] border-b border-solid content-stretch flex h-[43px] items-center justify-between px-[15px] relative shrink-0 w-full" data-node-id="554:12288" data-name="Container">
                 <div className="bg-[#f5faf6] content-stretch flex flex-col items-start px-[13px] py-[5px] relative rounded-[5px] shrink-0" data-node-id="554:12289" data-name="Text">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#31473c] text-[13px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12290">
@@ -2305,17 +2154,17 @@ function Homepage() {
                 </div>
               </div>
               <div className="content-stretch flex flex-col items-start pb-[var(--spacing-6,24px)] pt-[20px] px-[25px] relative shrink-0 w-full" data-node-id="554:12298" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12299" data-name="Paragraph">
+                <div data-service-reveal className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12299" data-name="Paragraph">
                   <Link href="/services/monthly-performance-reports" className="[word-break:break-word] block cursor-pointer font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#247052] text-[11px] tracking-[var(--static\/display-medium\/tracking,0px)] uppercase whitespace-nowrap" data-node-id="554:12300">
                     <p className="leading-[18px]">Monthly reporting</p>
                   </Link>
                 </div>
-                <div className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12301" data-name="Heading 3">
+                <div data-service-reveal className="content-stretch flex flex-col h-[40px] items-start pt-[3px] relative shrink-0 w-[703px]" data-node-id="554:12301" data-name="Heading 3">
                   <Link href="/services/monthly-performance-reports" className="[word-break:break-word] block cursor-pointer font-inter font-bold leading-[0] not-italic relative shrink-0 text-[31px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12302">
                     <p className="leading-[37px]">Monthly Performance Reports</p>
                   </Link>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12303" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full" data-node-id="554:12303" data-name="Container:margin">
                   <div className="gap-x-[10px] gap-y-[10px] grid grid-cols-[___227.66px_227.67px_227.67px] grid-rows-[_60px] relative shrink-0 w-full" data-node-id="554:12304" data-name="Container">
                     <div className="bg-[#e9f4ed] col-1 content-stretch flex flex-col gap-[3px] items-start justify-self-stretch px-[11px] py-[9px] relative rounded-[7px] row-1 self-stretch shrink-0" data-node-id="554:12305" data-name="Container">
                       <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12306" data-name="Text">
@@ -2358,7 +2207,7 @@ function Homepage() {
                     </div>
                   </div>
                 </div>
-                <div className="content-stretch flex flex-col items-start pt-[10px] relative shrink-0 w-full" data-node-id="554:12320" data-name="Container:margin">
+                <div data-service-reveal className="content-stretch flex flex-col items-start pt-[10px] relative shrink-0 w-full" data-node-id="554:12320" data-name="Container:margin">
                   <div className="gap-x-[13px] gap-y-[13px] grid grid-cols-[__392.58px_297.41px] grid-rows-[_168px] relative shrink-0 w-full" data-node-id="554:12321" data-name="Container">
                     <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#dce8df] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch px-[13px] py-[11px] relative rounded-[11px] row-1 self-stretch shrink-0" data-node-id="554:12322" data-name="Container">
                       <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12323" data-name="Heading 4">
@@ -2449,12 +2298,13 @@ function Homepage() {
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div></div>
       <div className="relative w-full shrink-0 mb-[-1px] shrink-0" style={{
       backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1441 1591' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-20.5 91.78 78.467 49.322 639 448.8)'><stop stop-color='rgba(51,120,92,1)' offset='0.02'/><stop stop-color='rgba(87,147,111,1)' offset='0.43'/><stop stop-color='rgba(119,180,164,1)' offset='0.77'/><stop stop-color='rgba(158,199,188,1)' offset='0.88002'/><stop stop-color='rgba(196,217,212,1)' offset='0.99003'/></radialGradient></defs></svg>\")"
     }}><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col items-start" data-node-id="554:12361">
-        <div className="content-stretch flex gap-[90px] h-[645px] items-center pb-[78px] pt-[74px] px-[76px] relative shrink-0" data-node-id="554:12362" data-name="Main Content (Hyclinics · A real marketing team)">
+        <div id="why-it-works" className="content-stretch flex gap-[90px] h-[645px] items-center pb-[78px] pt-[74px] px-[76px] relative shrink-0" data-node-id="554:12362" data-name="Main Content (Hyclinics · A real marketing team)">
           <div className="content-stretch flex flex-col gap-[20px] items-start relative shrink-0" data-node-id="554:12363" data-name="Header">
             <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12364" data-name="Paragraph">
               <p className="[word-break:break-word] font-inter font-bold leading-[16px] not-italic relative shrink-0 text-[24px] text-[color:var(--hyclinics-sage,#c1d5cc)] tracking-[1.54px] uppercase whitespace-nowrap" data-node-id="554:12365">
@@ -2472,12 +2322,13 @@ function Homepage() {
               </p>
             </div>
             <div className="content-stretch flex flex-col items-start pt-[var(--spacing-2,8px)] relative shrink-0" data-node-id="554:12370" data-name="Image (A dental professional with a patient in a clinic.):margin">
-              <div className="border border-[#d8e7df] border-solid h-[232px] relative rounded-[15px] shrink-0 w-[456px]" data-node-id="554:12371" data-name="Image (A dental professional with a patient in a clinic.)">
+              <div className="border border-[#d8e7df] border-solid h-[232px] relative rounded-[15px] shrink-0 w-[456px]" data-node-id="554:12371" data-why-photo data-name="Image (A dental professional with a patient in a clinic.)">
                 <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[15px] size-full" src={imgImageADentalProfessionalWithAPatientInAClinic} />
               </div>
             </div>
           </div>
           <div className="border-l border-solid border-white content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-[721px]" data-node-id="554:12372" data-name="Numbered List - Monthly marketing process">
+            <div data-why-track aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 top-0 z-[2] w-[16px] -translate-x-1/2" />
             <div className="content-stretch flex flex-col items-start pl-[25px] relative shrink-0 w-full" data-node-id="554:12373" data-name="List Item:margin">
               <div className="border-[#dde6e0] border-b border-solid content-stretch flex gap-[30px] items-start min-h-[100px] pb-[27px] pt-[10px] relative shrink-0 w-full" data-node-id="554:12374" data-name="List Item">
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-[105px]" data-node-id="554:12375" data-name="Text">
@@ -2497,7 +2348,7 @@ function Homepage() {
                     </p>
                   </div>
                 </div>
-                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[23px]" data-node-id="554:12382" data-name="Text" />
+                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[23px]" data-node-id="554:12382" data-why-stop data-name="Text" />
               </div>
             </div>
             <div className="content-stretch flex flex-col items-start pl-[25px] relative shrink-0 w-full" data-node-id="554:12383" data-name="List Item:margin">
@@ -2519,7 +2370,7 @@ function Homepage() {
                     </p>
                   </div>
                 </div>
-                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[37px]" data-node-id="554:12392" data-name="Text" />
+                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[37px]" data-node-id="554:12392" data-why-stop data-name="Text" />
               </div>
             </div>
             <div className="content-stretch flex flex-col items-start pl-[25px] relative shrink-0 w-full" data-node-id="554:12393" data-name="List Item:margin">
@@ -2541,7 +2392,7 @@ function Homepage() {
                     </p>
                   </div>
                 </div>
-                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[37px]" data-node-id="554:12402" data-name="Text" />
+                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[37px]" data-node-id="554:12402" data-why-stop data-name="Text" />
               </div>
             </div>
             <div className="content-stretch flex flex-col items-start pl-[25px] relative shrink-0 w-full" data-node-id="554:12403" data-name="List Item:margin">
@@ -2563,12 +2414,12 @@ function Homepage() {
                     </p>
                   </div>
                 </div>
-                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[37px]" data-node-id="554:12412" data-name="Text" />
+                <div className="absolute bg-[var(--white,white)] left-[-30px] rounded-[4.5px] size-[9px] top-[37px]" data-node-id="554:12412" data-why-stop data-name="Text" />
               </div>
             </div>
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-[26px] h-[946px] items-start pb-[74px] pt-[62px] px-[80px] relative shrink-0 w-full" data-node-id="554:12413" data-name="Main Content (Hyclinics · Why Practices Choose Us)">
+        <div id="hyclinics-difference" data-comparison className="content-stretch flex flex-col gap-[26px] h-[946px] items-start pb-[74px] pt-[62px] px-[80px] relative shrink-0 w-full" data-node-id="554:12413" data-name="Main Content (Hyclinics · Why Practices Choose Us)">
           <div className="content-stretch flex flex-col gap-[26px] items-start relative shrink-0 w-full" data-node-id="554:12414" data-name="Header">
             <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="554:12415" data-name="Paragraph">
               <p className="[word-break:break-word] font-inter font-bold leading-[16px] not-italic relative shrink-0 text-[24px] text-[color:var(--sage,#c1d5cc)] tracking-[1.54px] uppercase whitespace-nowrap" data-node-id="554:12416">
@@ -2589,248 +2440,248 @@ function Homepage() {
           <div className="content-stretch flex flex-col items-start pt-[35px] relative shrink-0 w-full" data-node-id="554:12421" data-name="Container:margin">
             <div className="border border-[#d8e7df] border-solid content-stretch flex flex-col h-[606px] items-start overflow-clip relative rounded-[22px] shrink-0 w-[1279px]" data-node-id="554:12422" data-name="Container">
               <div className="grid grid-cols-[____472.86px_268.38px_268.38px_268.39px] grid-rows-[__________73px_59px_59px_59px_59px_59px_59px_59px_59px_59px] h-[604px] min-w-[670px] relative shrink-0 w-full" data-node-id="554:12423" data-name="Table">
-                <div className="bg-[#f9fbf9] border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[73px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[472.859px]" data-node-id="554:12424" data-name="Header Cell">
+                <div data-comparison-step data-row="0" className="bg-[#f9fbf9] border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[73px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[472.859px]" data-node-id="554:12424" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[12px] text-[color:var(--slate,#455a50)] tracking-[1.08px] uppercase whitespace-nowrap" data-node-id="554:12425">
                     What’s included
                   </p>
                 </div>
-                <div className="bg-[#97c3b8] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[73px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[268.375px]" data-node-id="554:12426" data-name="Header Cell">
+                <div data-comparison-step data-row="0" className="bg-[#97c3b8] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[73px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[268.375px]" data-node-id="554:12426" data-name="Header Cell">
                   <p className="[word-break:break-word] font-manrope font-medium leading-[normal] relative shrink-0 text-[#17583e] text-[23px] text-center tracking-[-0.92px] whitespace-nowrap" data-node-id="554:12427">
                     Hyclinics
                   </p>
                 </div>
-                <div className="bg-[#f9fbf9] border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[73px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[268.375px]" data-node-id="554:12428" data-name="Header Cell">
+                <div data-comparison-step data-row="0" className="bg-[#f9fbf9] border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[73px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[268.375px]" data-node-id="554:12428" data-name="Header Cell">
                   <p className="[word-break:break-word] font-manrope font-medium leading-[normal] relative shrink-0 text-[18px] text-[color:var(--slate,#455a50)] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12429">
                     Marketing Agencies
                   </p>
                 </div>
-                <div className="bg-[#f9fbf9] border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[73px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[268.391px]" data-node-id="554:12430" data-name="Header Cell">
+                <div data-comparison-step data-row="0" className="bg-[#f9fbf9] border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[73px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-1 shrink-0 w-[268.391px]" data-node-id="554:12430" data-name="Header Cell">
                   <p className="[word-break:break-word] font-manrope font-medium leading-[normal] relative shrink-0 text-[18px] text-[color:var(--slate,#455a50)] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12431">
                     Software Tools
                   </p>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[472.859px]" data-node-id="554:12432" data-name="Header Cell">
+                <div data-comparison-step data-row="1" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[472.859px]" data-node-id="554:12432" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12433">
                     Google Maps and Search Optimization
                   </p>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[268.375px]" data-node-id="554:12434" data-name="Table Cell">
+                <div data-comparison-step data-row="1" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[268.375px]" data-node-id="554:12434" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12435" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12436">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[268.375px]" data-node-id="554:12437" data-name="Table Cell">
+                <div data-comparison-step data-row="1" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[268.375px]" data-node-id="554:12437" data-name="Table Cell">
                   <div className="bg-[#f6eedc] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[94px]" data-node-id="554:12438" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[47px] not-italic text-[#765517] text-[13px] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12439">
                       Often extra
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[268.391px]" data-node-id="554:12440" data-name="Table Cell">
+                <div data-comparison-step data-row="1" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-2 shrink-0 w-[268.391px]" data-node-id="554:12440" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[68px]" data-node-id="554:12441" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[34px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12442">
                       Limited
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[472.859px]" data-node-id="554:12443" data-name="Header Cell">
+                <div data-comparison-step data-row="2" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[472.859px]" data-node-id="554:12443" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12444">
                     Google Business Profile Optimization
                   </p>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[268.375px]" data-node-id="554:12445" data-name="Table Cell">
+                <div data-comparison-step data-row="2" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[268.375px]" data-node-id="554:12445" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12446" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12447">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[268.375px]" data-node-id="554:12448" data-name="Table Cell">
+                <div data-comparison-step data-row="2" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[268.375px]" data-node-id="554:12448" data-name="Table Cell">
                   <div className="bg-[#f6eedc] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[85px]" data-node-id="554:12449" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[42px] not-italic text-[#765517] text-[13px] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12450">
                       Extra cost
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[268.391px]" data-node-id="554:12451" data-name="Table Cell">
+                <div data-comparison-step data-row="2" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-3 shrink-0 w-[268.391px]" data-node-id="554:12451" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[117px]" data-node-id="554:12452" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[58.5px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12453">
                       Rarely updated
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[472.859px]" data-node-id="554:12454" data-name="Header Cell">
+                <div data-comparison-step data-row="3" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[472.859px]" data-node-id="554:12454" data-name="Header Cell">
                   <Link href="/services/ai-search-visibility" className="contents"><p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12455">
                     AI Search Visibility
                   </p></Link>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[268.375px]" data-node-id="554:12456" data-name="Table Cell">
+                <div data-comparison-step data-row="3" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[268.375px]" data-node-id="554:12456" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12457" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12458">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[268.375px]" data-node-id="554:12459" data-name="Table Cell">
+                <div data-comparison-step data-row="3" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[268.375px]" data-node-id="554:12459" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[122px]" data-node-id="554:12460" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[61px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12461">
                       Select agencies
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[268.391px]" data-node-id="554:12462" data-name="Table Cell">
+                <div data-comparison-step data-row="3" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-4 shrink-0 w-[268.391px]" data-node-id="554:12462" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[96px]" data-node-id="554:12463" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[48.5px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12464">
                       Select tools
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[472.859px]" data-node-id="554:12465" data-name="Header Cell">
+                <div data-comparison-step data-row="4" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[472.859px]" data-node-id="554:12465" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12466">{`Website Development & Optimization`}</p>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[268.375px]" data-node-id="554:12467" data-name="Table Cell">
+                <div data-comparison-step data-row="4" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[268.375px]" data-node-id="554:12467" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12468" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12469">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[268.375px]" data-node-id="554:12470" data-name="Table Cell">
+                <div data-comparison-step data-row="4" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[268.375px]" data-node-id="554:12470" data-name="Table Cell">
                   <div className="bg-[#f6eedc] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[94px]" data-node-id="554:12471" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[47px] not-italic text-[#765517] text-[13px] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12472">
                       Often extra
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[268.391px]" data-node-id="554:12473" data-name="Table Cell">
+                <div data-comparison-step data-row="4" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-5 shrink-0 w-[268.391px]" data-node-id="554:12473" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[126px]" data-node-id="554:12474" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[63.5px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12475">
                       DIY or templates
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[472.859px]" data-node-id="554:12476" data-name="Header Cell">
+                <div data-comparison-step data-row="5" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[472.859px]" data-node-id="554:12476" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12477">{`Website & competitor analysis`}</p>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[268.375px]" data-node-id="554:12478" data-name="Table Cell">
+                <div data-comparison-step data-row="5" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[268.375px]" data-node-id="554:12478" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12479" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12480">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[268.375px]" data-node-id="554:12481" data-name="Table Cell">
+                <div data-comparison-step data-row="5" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[268.375px]" data-node-id="554:12481" data-name="Table Cell">
                   <div className="bg-[#f6eedc] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[85px]" data-node-id="554:12482" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[42px] not-italic text-[#765517] text-[13px] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12483">
                       Extra cost
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[268.391px]" data-node-id="554:12484" data-name="Table Cell">
+                <div data-comparison-step data-row="5" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-6 shrink-0 w-[268.391px]" data-node-id="554:12484" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[140px]" data-node-id="554:12485" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[70px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12486">
                       Automated reports
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[472.859px]" data-node-id="554:12487" data-name="Header Cell">
+                <div data-comparison-step data-row="6" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[472.859px]" data-node-id="554:12487" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12488">
                     Social Media
                   </p>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[268.375px]" data-node-id="554:12489" data-name="Table Cell">
+                <div data-comparison-step data-row="6" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[268.375px]" data-node-id="554:12489" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12490" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12491">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[268.375px]" data-node-id="554:12492" data-name="Table Cell">
+                <div data-comparison-step data-row="6" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[268.375px]" data-node-id="554:12492" data-name="Table Cell">
                   <div className="bg-[#f6eedc] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[85px]" data-node-id="554:12493" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[42px] not-italic text-[#765517] text-[13px] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12494">
                       Extra cost
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[268.391px]" data-node-id="554:12495" data-name="Table Cell">
+                <div data-comparison-step data-row="6" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-7 shrink-0 w-[268.391px]" data-node-id="554:12495" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[126px]" data-node-id="554:12496" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[63.5px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12497">
                       DIY or templates
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[472.859px]" data-node-id="554:12498" data-name="Header Cell">
+                <div data-comparison-step data-row="7" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[472.859px]" data-node-id="554:12498" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12499">{`Blogs & Treatment Pages`}</p>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[268.375px]" data-node-id="554:12500" data-name="Table Cell">
+                <div data-comparison-step data-row="7" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[268.375px]" data-node-id="554:12500" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12501" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12502">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[268.375px]" data-node-id="554:12503" data-name="Table Cell">
+                <div data-comparison-step data-row="7" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[268.375px]" data-node-id="554:12503" data-name="Table Cell">
                   <div className="bg-[#f6eedc] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[85px]" data-node-id="554:12504" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[42px] not-italic text-[#765517] text-[13px] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12505">
                       Extra cost
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[268.391px]" data-node-id="554:12506" data-name="Table Cell">
+                <div data-comparison-step data-row="7" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-8 shrink-0 w-[268.391px]" data-node-id="554:12506" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[126px]" data-node-id="554:12507" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[63.5px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12508">
                       DIY or templates
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[472.859px]" data-node-id="554:12509" data-name="Header Cell">
+                <div data-comparison-step data-row="8" className="bg-white border-[#e4ebe6] border-b border-solid col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[472.859px]" data-node-id="554:12509" data-name="Header Cell">
                   <Link href="/services/monthly-performance-reports" className="contents"><p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12510">
                     Monthly Performance Reports
                   </p></Link>
                 </div>
-                <div className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[268.375px]" data-node-id="554:12511" data-name="Table Cell">
+                <div data-comparison-step data-row="8" className="bg-[#cbe3dd] border-[#dbe9df] border-b border-solid col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[268.375px]" data-node-id="554:12511" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12512" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12513">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[268.375px]" data-node-id="554:12514" data-name="Table Cell">
+                <div data-comparison-step data-row="8" className="bg-white border-[#e4ebe6] border-b border-solid col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[268.375px]" data-node-id="554:12514" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[120px]" data-node-id="554:12515" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[60.5px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12516">
                       Package-based
                     </p>
                   </div>
                 </div>
-                <div className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[268.391px]" data-node-id="554:12517" data-name="Table Cell">
+                <div data-comparison-step data-row="8" className="bg-white border-[#e4ebe6] border-b border-solid col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-9 shrink-0 w-[268.391px]" data-node-id="554:12517" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[168px]" data-node-id="554:12518" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[84px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12519">
                       Automated dashboards
                     </p>
                   </div>
                 </div>
-                <div className="bg-white col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[472.859px]" data-node-id="554:12520" data-name="Header Cell">
+                <div data-comparison-step data-row="9" className="bg-white col-1 content-stretch flex flex-col h-[59px] items-start justify-center pl-[28px] pr-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[472.859px]" data-node-id="554:12520" data-name="Header Cell">
                   <p className="[word-break:break-word] font-inter font-normal leading-[22px] not-italic relative shrink-0 text-[16px] text-[color:var(--hyclinics-forest,#0f1a16)] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12521">
                     AI Content with Human Reviews
                   </p>
                 </div>
-                <div className="bg-[#cbe3dd] col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[268.375px]" data-node-id="554:12522" data-name="Table Cell">
+                <div data-comparison-step data-row="9" className="bg-[#cbe3dd] col-2 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[268.375px]" data-node-id="554:12522" data-name="Table Cell">
                   <div className="bg-white content-stretch flex items-center justify-center relative rounded-[15px] shrink-0 size-[30px]" data-node-id="554:12523" data-name="Image - Included">
                     <p className="[word-break:break-word] font-inter font-normal leading-[normal] not-italic relative shrink-0 text-[#265b43] text-[12px] text-center tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12524">
                       <Icon name="check" className="inline-block h-[1em] w-[1em] align-[-0.14em]" />
                     </p>
                   </div>
                 </div>
-                <div className="bg-white col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[268.375px]" data-node-id="554:12525" data-name="Table Cell">
+                <div data-comparison-step data-row="9" className="bg-white col-3 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[268.375px]" data-node-id="554:12525" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[62px]" data-node-id="554:12526" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[31px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12527">
                       Varies
                     </p>
                   </div>
                 </div>
-                <div className="bg-white col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[268.391px]" data-node-id="554:12528" data-name="Table Cell">
+                <div data-comparison-step data-row="9" className="bg-white col-4 content-stretch flex flex-col h-[59px] items-center justify-center px-[var(--spacing-4,16px)] py-[10px] relative row-10 shrink-0 w-[268.391px]" data-node-id="554:12528" data-name="Table Cell">
                   <div className="bg-[#eff2ef] h-[31px] relative rounded-[var(--radius-card,20px)] shrink-0 w-[116px]" data-node-id="554:12529" data-name="Text">
                     <p className="-translate-x-1/2 [word-break:break-word] absolute font-inter font-normal leading-[17px] left-[58px] not-italic text-[13px] text-[color:var(--slate,#455a50)] text-center top-[7px] tracking-[var(--static\/display-medium\/tracking,0px)] whitespace-nowrap" data-node-id="554:12530">
                       User-managed
@@ -2866,7 +2717,7 @@ function Homepage() {
           <FormTextField className="absolute h-[84px] left-0 top-0 w-[559px]" />
           <FormTextField className="absolute h-[84px] left-0 top-[97px] w-[559px]" field="Work email" hint="name@practice.com" />
           <FormTextField className="absolute h-[84px] left-0 top-[194px] w-[559px]" field="Profile link (optional)" hint="Paste your listing URL" />
-          <Link href="/contact" className="contents"><Button className="absolute border border-[var(--hyclinics-sage,#c1d5cc)] border-solid content-stretch cursor-pointer flex h-[48px] items-center justify-center left-0 min-w-[112px] px-[24px] rounded-[999px] top-[302px]" label="Get in touch" type="Secondary" /></Link>
+          <div className="absolute left-0 top-[302px]"><HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton></div>
         </div>
       </div></div>
       <div className="relative w-full shrink-0 bg-[#0f1a16] shrink-0"><div className="relative mx-auto w-full max-w-[1441px] content-stretch flex flex-col h-[409px] items-start pb-[36px] pt-[56px] px-[76px]" data-node-id="584:19226" data-name="Main Content - Hyclinics footer (Hyclinics · Footer redesign)">
@@ -2886,16 +2737,8 @@ function Homepage() {
               </p>
             </div>
             <div className="content-stretch cursor-pointer flex gap-[9px] h-[64px] items-start pt-[var(--spacing-6,24px)] relative shrink-0 w-[310px]" data-node-id="584:19234" data-name="Container">
-              <Link href="/free-audit" className="bg-[#fbfdfc] border border-[#fbfdfc] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="584:19235" data-name="Text">
-                <p className="[word-break:break-word] font-inter font-bold leading-[20px] not-italic relative shrink-0 text-[13px] text-[color:var(--hyclinics-forest,#0f1a16)] text-left whitespace-nowrap" data-node-id="584:19236">
-                  Free Audit
-                </p>
-              </Link>
-              <Link href="/contact" className="border border-[#668478] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="584:19237" data-name="Text">
-                <p className="[word-break:break-word] font-inter font-normal leading-[20px] not-italic relative shrink-0 text-[#f8fcf9] text-[13px] text-left whitespace-nowrap" data-node-id="584:19238">
-                  Get in touch
-                </p>
-              </Link>
+              <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+              <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
             </div>
           </div>
           <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="584:19239" data-name="Section">
@@ -3047,6 +2890,10 @@ function Homepage() {
           </div>
         </div>
       </div></div>
+      <PatientQuestionMotion sectionId="patient-questions" />
+      <WhyItWorksMotion sectionId="why-it-works" />
+      <ServiceScrollMotion sectionId="homepage-service-scroll" />
+      <ComparisonMotion sectionId="hyclinics-difference" />
     </div>;
 }
 export default function Page() {

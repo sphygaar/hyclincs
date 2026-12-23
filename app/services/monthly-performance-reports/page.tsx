@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import CtaCard from "@/components/CtaCard";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 export const metadata: Metadata = {
   title: "Monthly Performance Reports | HyClinics"
 };
@@ -20,7 +21,7 @@ export default function Page() {
             <div className="w-[640px] pt-[36px] text-white">
               <h1 className="font-manrope text-[56px] font-medium leading-[60px] tracking-[-0.04em]">Monthly Performance Reports</h1>
               <p className="mt-[26px] font-inter text-[20px] leading-[30px]">See how your practice is performing online, what’s improving and where there’s room to grow.</p>
-              <Link href="/free-audit" className="mt-[26px] inline-flex h-[44px] items-center rounded-full bg-white px-[18px] font-inter text-[15px] font-semibold text-[#0f1a16]">Free Audit</Link>
+              <div className="mt-[26px]"><HyClinicsButton href="/free-audit">Free Audit</HyClinicsButton></div>
             </div>
             <div className="w-[612px] overflow-hidden rounded-[18px] border border-white/60 bg-white shadow-lg">
               <div className="flex items-center justify-between bg-[#e5eee9] px-[14px] py-[8px]">

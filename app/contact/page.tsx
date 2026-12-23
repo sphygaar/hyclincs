@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NavPill } from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { Icon } from "@/components/Icons";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 export const metadata: Metadata = { title: "Get in touch | HyClinics" };
 
@@ -81,8 +82,8 @@ export default function Page() {
               </p>
               <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-end min-h-px relative">
                 <div className="content-stretch flex flex-col items-start pt-[15px] relative shrink-0">
-                  <a href="mailto:hello@hyclinics.example" className="[word-break:break-word] font-inter font-bold leading-[22.05px] not-italic relative shrink-0 text-[15px] text-[color:var(--seafoam,#5eaf8e)] whitespace-nowrap">
-                    hello@hyclinics.example
+                  <a href="mailto:amy@hygaar.com" className="[word-break:break-word] font-inter font-bold leading-[22.05px] not-italic relative shrink-0 text-[15px] text-[color:var(--seafoam,#5eaf8e)] whitespace-nowrap">
+                    amy@hygaar.com
                   </a>
                 </div>
               </div>
@@ -146,16 +147,8 @@ export default function Page() {
             </p>
           </div>
           <div className="content-stretch flex gap-[9px] h-[63px] items-start justify-center pt-[20px] relative shrink-0 w-[1195px]">
-            <Link href="/free-audit" className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[var(--color-action-secondary-stroke,white)] border-solid content-stretch cursor-pointer flex h-full items-center justify-center px-[17px] py-[10px] relative rounded-[40px] shrink-0">
-              <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#214d39] text-[15px] text-center whitespace-nowrap">
-                Free Audit
-              </p>
-            </Link>
-            <Link href="/contact" className="border border-[#668478] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0">
-              <p className="[word-break:break-word] font-inter font-normal leading-[20px] not-italic relative shrink-0 text-[#f8fcf9] text-[13px] whitespace-nowrap">
-                Get in touch
-              </p>
-            </Link>
+            <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+            <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
           </div>
         </div>
       </div>

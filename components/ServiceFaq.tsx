@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import faqs from "@/lib/service-faqs.json";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 type Item = { q: string; a: string | null };
 
@@ -53,7 +54,7 @@ export default function ServiceFaq({ slug, actions = false }: { slug: keyof type
             <Link href="/faq" className="flex h-[48px] items-center rounded-full border border-[#bed6c9] px-[24px] font-inter text-[15px] font-medium text-[#0f1a16] transition-colors hover:bg-[#edf4ee]">
               See all FAQs <svg width="13" height="13" viewBox="0 0 13 13" fill="none" className="ml-[8px]"><path d="M2 6.5h9M7 2.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
-            <Link href="/free-audit" className="flex h-[48px] items-center rounded-full bg-[#0f1a16] px-[24px] font-inter text-[15px] font-medium text-white">Free Audit</Link>
+            <HyClinicsButton href="/free-audit" variant="black">Free Audit</HyClinicsButton>
           </div>
         )}
       </div>

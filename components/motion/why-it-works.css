@@ -1,0 +1,25 @@
+[data-why-motion] [data-why-photo] {
+  transform-origin: left top;
+  scale: var(--why-photo-scale, 1);
+}
+[data-why-indicator] {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: var(--why-pointer-y, 0);
+  translate: -50% -50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--why-pointer-color, #f8fffb);
+  opacity: .62;
+  visibility: hidden;
+}
+[data-why-pointer-visible] [data-why-indicator] { visibility: visible; }
+
+[data-why-full-bleed] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}

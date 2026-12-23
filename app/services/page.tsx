@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { NavPill } from "@/components/SiteNav";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 /*fullbleed*/
 const imgImageDentalClinicPracticePhoto = "/assets/f6c1b5d4463c0fd6.png";
 const imgImageAPatientAtADentalPractice = "/assets/b6a5660efbe3b81b.png";
@@ -1504,16 +1505,8 @@ function ServicesPage() {
             </p>
           </div>
           <div className="content-stretch cursor-pointer flex gap-[9px] h-[63px] items-start justify-center pt-[20px] relative shrink-0 w-[1195px]" data-node-id="468:3729" data-name="Container">
-            <Link href="/free-audit" className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[var(--color-action-secondary-stroke,white)] border-solid content-stretch flex h-full items-center justify-center px-[17px] py-[10px] relative rounded-[40px] shrink-0" data-node-id="468:3730" data-name="Text">
-              <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#214d39] text-[15px] text-center whitespace-nowrap" data-node-id="468:3731">
-                Free Audit
-              </p>
-            </Link>
-            <Link href="/contact" className="border border-[#668478] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="478:8616" data-name="Text">
-              <p className="[word-break:break-word] font-inter font-normal leading-[20px] not-italic relative shrink-0 text-[#f8fcf9] text-[13px] text-left whitespace-nowrap" data-node-id="478:8617">
-                Get in touch
-              </p>
-            </Link>
+            <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+            <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
           </div>
         </div>
       </div></div>
@@ -1535,16 +1528,8 @@ function ServicesPage() {
                 </p>
               </div>
               <div className="content-stretch cursor-pointer flex gap-[9px] h-[64px] items-start pt-[var(--spacing-6,24px)] relative shrink-0 w-[310px]" data-node-id="584:19312" data-name="Container">
-                <Link href="/free-audit" className="bg-[#fbfdfc] border border-[#fbfdfc] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="584:19313" data-name="Text">
-                  <p className="[word-break:break-word] font-inter font-bold leading-[20px] not-italic relative shrink-0 text-[13px] text-[color:var(--hyclinics-forest,#0f1a16)] text-left whitespace-nowrap" data-node-id="584:19314">
-                    Free Audit
-                  </p>
-                </Link>
-                <Link href="/contact" className="border border-[#668478] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="584:19315" data-name="Text">
-                  <p className="[word-break:break-word] font-inter font-normal leading-[20px] not-italic relative shrink-0 text-[#f8fcf9] text-[13px] text-left whitespace-nowrap" data-node-id="584:19316">
-                    Get in touch
-                  </p>
-                </Link>
+                <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+                <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
               </div>
             </div>
             <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="584:19317" data-name="Section">

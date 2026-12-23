@@ -2,6 +2,7 @@ import ServiceFaq from "@/components/ServiceFaq";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { NavPill } from "@/components/SiteNav";
+import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 /*fullbleed*/
 const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
 type ButtonProps = {
@@ -52,11 +53,7 @@ function AiSearchVisibility() {
                   </p>
                 </div>
                 <div className="h-[67px] relative shrink-0 w-full" data-node-id="468:3821" data-name="Container">
-                  <Link href="/free-audit" className="absolute bg-[var(--color-action-secondary-hover-bg,white)] border border-[var(--color-action-secondary-stroke,white)] border-solid content-stretch cursor-pointer flex h-[43px] items-center justify-center left-0 px-[17px] py-[10px] rounded-[40px] top-[24px]" data-node-id="468:3822" data-name="Text">
-                    <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#214d39] text-[15px] text-left whitespace-nowrap" data-node-id="468:3823">
-                      Free Audit
-                    </p>
-                  </Link>
+                  <div className="pt-[19px]"><HyClinicsButton href="/free-audit">Free Audit</HyClinicsButton></div>
                 </div>
               </div>
               <div className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[#bdd6c7] border-solid content-stretch flex flex-col h-[365px] items-start overflow-clip relative rounded-[16px] shadow-[0px_10px_27px_0px_#325e4414] shrink-0 w-[612px]" data-node-id="468:3824" data-name="Container">
@@ -267,16 +264,8 @@ function AiSearchVisibility() {
             </p>
           </div>
           <div className="content-stretch cursor-pointer flex gap-[9px] h-[63px] items-start justify-center pt-[20px] relative shrink-0 w-[1195px]" data-node-id="470:8019" data-name="Container">
-            <Link href="/free-audit" className="bg-[var(--color-action-secondary-hover-bg,white)] border border-[var(--color-action-secondary-stroke,white)] border-solid content-stretch flex h-full items-center justify-center px-[17px] py-[10px] relative rounded-[40px] shrink-0" data-node-id="470:8020" data-name="Text">
-              <p className="[word-break:break-word] font-inter font-bold leading-[21px] not-italic relative shrink-0 text-[#214d39] text-[15px] text-center whitespace-nowrap" data-node-id="470:8021">
-                Free Audit
-              </p>
-            </Link>
-            <Link href="/contact" className="border border-[#668478] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="478:8604" data-name="Text">
-              <p className="[word-break:break-word] font-inter font-normal leading-[20px] not-italic relative shrink-0 text-[#f8fcf9] text-[13px] text-left whitespace-nowrap" data-node-id="478:8605">
-                Get in touch
-              </p>
-            </Link>
+            <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+            <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
           </div>
         </div>
       </div></div>
@@ -298,16 +287,8 @@ function AiSearchVisibility() {
                 </p>
               </div>
               <div className="content-stretch cursor-pointer flex gap-[9px] h-[64px] items-start pt-[var(--spacing-6,24px)] relative shrink-0 w-[310px]" data-node-id="584:19624" data-name="Container">
-                <Link href="/free-audit" className="bg-[#fbfdfc] border border-[#fbfdfc] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="584:19625" data-name="Text">
-                  <p className="[word-break:break-word] font-inter font-bold leading-[20px] not-italic relative shrink-0 text-[13px] text-[color:var(--hyclinics-forest,#0f1a16)] text-left whitespace-nowrap" data-node-id="584:19626">
-                    Free Audit
-                  </p>
-                </Link>
-                <Link href="/contact" className="border border-[#668478] border-solid content-stretch flex h-full items-center justify-center min-h-[40px] px-[15px] py-[var(--spacing-2,8px)] relative rounded-[32px] shrink-0" data-node-id="584:19627" data-name="Text">
-                  <p className="[word-break:break-word] font-inter font-normal leading-[20px] not-italic relative shrink-0 text-[#f8fcf9] text-[13px] text-left whitespace-nowrap" data-node-id="584:19628">
-                    Get in touch
-                  </p>
-                </Link>
+                <HyClinicsButton href="/free-audit" surface="dark">Free Audit</HyClinicsButton>
+                <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
               </div>
             </div>
             <div className="col-2 content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-stretch shrink-0" data-node-id="584:19629" data-name="Section">
