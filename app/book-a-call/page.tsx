@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NavPill } from "@/components/SiteNav";
@@ -8,22 +8,21 @@ import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
 const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const WD_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const AVAILABLE = [21, 22, 23, 24, 28, 29, 30, 31];
-const TIMES = ["6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"];
-const wdIndex = (day: number) => (((day - 21) % 7) + 7) % 7; // Dec 21, 2026 is a Monday
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WD_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const TZ = "America/New_York"; // all times are shown in US Eastern time
+const fmtTime = (d: Date) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: TZ });
+const tzShort = (d: Date) => new Intl.DateTimeFormat("en-US", { timeZoneName: "short", timeZone: TZ }).formatToParts(d).find((p) => p.type === "timeZoneName")?.value ?? "ET";
+const etParts = (d: Date) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { y: Number(p.year), m: Number(p.month) - 1, d: Number(p.day) };
+};
+const rangeOf = (d: Date) => `${fmtTime(d)}–${fmtTime(new Date(d.getTime() + 30 * 60000))} ${tzShort(d)}`;
 
-function rangeOf(t: string) {
-  const [hm, ap] = t.split(" ");
-  const [h, m] = hm.split(":").map(Number);
-  const total = h * 60 + m + 30;
-  const eh = Math.floor(total / 60) % 12 || 12;
-  const em = total % 60;
-  return `${hm}–${eh}:${String(em).padStart(2, "0")} ${ap} IST`;
-}
-
-function Grid({ day, setDay }: { day: number; setDay: (d: number) => void }) {
-  const cells: (number | null)[] = [null, ...Array.from({ length: 31 }, (_, i) => i + 1)];
+function Grid({ year, month, day, setDay, avail }: { year: number; month: number; day: number; setDay: (d: number) => void; avail: Set<number> }) {
+  const offset = (new Date(year, month, 1).getDay() + 6) % 7; // Monday-first
+  const count = new Date(year, month + 1, 0).getDate();
+  const cells: (number | null)[] = [...Array(offset).fill(null), ...Array.from({ length: count }, (_, i) => i + 1)];
   return (
     <div className="grid w-full grid-cols-7 gap-x-[6px] gap-y-[6px]">
       {WD.map((w) => (
@@ -33,15 +32,15 @@ function Grid({ day, setDay }: { day: number; setDay: (d: number) => void }) {
       ))}
       {cells.map((d, i) => {
         if (d === null) return <div key={`e${i}`} />;
-        const avail = AVAILABLE.includes(d);
+        const a = avail.has(d);
         const sel = d === day;
         return (
           <button
             key={d}
             type="button"
-            disabled={!avail}
+            disabled={!a}
             onClick={() => setDay(d)}
-            className={`grid h-[41px] place-items-center rounded-[8px] font-inter text-[15px] leading-[22.5px] ${sel ? "bg-[#5eaf8e] font-bold text-white" : avail ? "cursor-pointer bg-[#e5f0e8] font-bold text-[#5eaf8e]" : "cursor-default font-normal text-[#82958a]"}`}
+            className={`grid h-[41px] place-items-center rounded-[8px] font-inter text-[15px] leading-[22.5px] ${sel ? "bg-[#5eaf8e] font-bold text-white" : a ? "cursor-pointer bg-[#e5f0e8] font-bold text-[#5eaf8e]" : "cursor-default font-normal text-[#82958a]"}`}
           >
             {d}
           </button>
@@ -51,13 +50,15 @@ function Grid({ day, setDay }: { day: number; setDay: (d: number) => void }) {
   );
 }
 
-function Slots({ day, slot, onPick, onContinue }: { day: number; slot: number | null; onPick: (i: number) => void; onContinue?: () => void }) {
+function Slots({ label, times, loading, slot, onPick, onContinue }: { label: string; times: string[]; loading: boolean; slot: number | null; onPick: (i: number) => void; onContinue?: () => void }) {
   return (
     <div className="relative flex h-full w-[240px] shrink-0 flex-col items-start gap-[8px] border-l border-solid border-[#e4ede6] pl-[16px]">
       <div className="flex h-[35px] w-[223px] flex-col items-start pb-[5px] pt-[9px]">
-        <p className="whitespace-nowrap font-manrope text-[18px] font-bold leading-[20.7px] tracking-[-0.72px] text-[#142b22]">{WD[wdIndex(day)]}, December {day}</p>
+        <p className="whitespace-nowrap font-manrope text-[18px] font-bold leading-[20.7px] tracking-[-0.72px] text-[#142b22]">{label}</p>
       </div>
-      {TIMES.map((t, i) => (
+      {loading && <p className="font-inter text-[14px] text-[#4a6358]">Loading times…</p>}
+      {!loading && times.length === 0 && <p className="font-inter text-[14px] text-[#4a6358]">No times available.</p>}
+      {times.map((t, i) => (
         <button
           key={t}
           type="button"
@@ -79,20 +80,82 @@ function Slots({ day, slot, onPick, onContinue }: { day: number; slot: number | 
 export default function BookACall() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [day, setDay] = useState(21);
+  const [now, setNow] = useState<Date | null>(null);
+  const [ym, setYm] = useState({ y: 0, m: 0 });
+  const [slotsIso, setSlotsIso] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadErr, setLoadErr] = useState("");
+  const [day, setDay] = useState(0);
   const [slot, setSlot] = useState<number | null>(null);
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [bookErr, setBookErr] = useState("");
+  const [tzLabel, setTzLabel] = useState("");
   const [f, setF] = useState({ first: "", last: "", email: "", phone: "", notes: "" });
-  const fullDate = `${WD[wdIndex(day)]}, December ${day}, 2026`;
-  const range = rangeOf(TIMES[slot ?? 0]);
-  const submit = () => {
+  useEffect(() => {
+    const n = new Date();
+    setNow(n);
+    const e = etParts(n);
+    setYm({ y: e.y, m: e.m });
+    setTzLabel(`Eastern Time - US & Canada (${tzShort(n)})`);
+  }, []);
+  useEffect(() => {
+    if (!ym.y) return;
+    let live = true;
+    setLoading(true); setLoadErr(""); setSlotsIso([]); setSlot(null); setDay(0);
+    fetch(`/api/calendly/availability?month=${ym.y}-${String(ym.m + 1).padStart(2, "0")}`)
+      .then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error(j.error || "failed"); return j.slots as string[]; })
+      .then((sl) => { if (live) setSlotsIso(sl); })
+      .catch(() => { if (live) setLoadErr("Booking times couldn't be loaded right now. Please try again, or email amy@hygaar.com."); })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [ym]);
+  const byDay = useMemo(() => {
+    const m: Record<number, string[]> = {};
+    for (const iso of slotsIso) {
+      const e = etParts(new Date(iso));
+      if (e.y !== ym.y || e.m !== ym.m) continue;
+      (m[e.d] ||= []).push(iso);
+    }
+    return m;
+  }, [slotsIso, ym]);
+  const avail = useMemo(() => new Set(Object.keys(byDay).map(Number)), [byDay]);
+  useEffect(() => { if (!day && avail.size) setDay(Math.min(...avail)); }, [avail, day]);
+  const dayIsos = byDay[day] || [];
+  const times = dayIsos.map((iso) => fmtTime(new Date(iso)));
+  const startIso = dayIsos[slot ?? 0];
+  const startD = startIso ? new Date(startIso) : new Date(ym.y || 2000, ym.m, day || 1);
+  const monthLabel = ym.y ? `${MONTHS[ym.m]} ${ym.y}` : "";
+  const dateLabel = day ? `${WD_FULL[new Date(ym.y, ym.m, day).getDay()].slice(0, 3)}, ${MONTHS[ym.m]} ${day}` : "Select a date";
+  const fullDate = startIso ? startD.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: TZ }) : "";
+  const range = startIso ? rangeOf(startD) : "";
+  const nowEt = now ? etParts(now) : null;
+  const isCurrent = !nowEt || (ym.y === nowEt.y && ym.m === nowEt.m);
+  const canNext = !!nowEt && new Date(ym.y, ym.m + 1, 1) < new Date(nowEt.y, nowEt.m + 3, 1);
+  const go = (delta: number) => { const d = new Date(ym.y, ym.m + delta, 1); setYm({ y: d.getFullYear(), m: d.getMonth() }); setStep(1); };
+  const submit = async () => {
     const names = ["first", "last", "email"];
     for (const n of names) {
       const el = document.querySelector<HTMLInputElement>(`input[name="${n}"]`);
       if (el && !el.checkValidity()) { el.reportValidity(); return; }
     }
-    window.scrollTo(0, 0);
-    setDone(true);
+    if (!startIso || busy) return;
+    setBusy(true); setBookErr("");
+    try {
+      const r = await fetch("/api/calendly/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ start: startIso, first: f.first, last: f.last, email: f.email, notes: f.notes, timezone: TZ }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { setBookErr((j.error || "We couldn't book that time. Please try again.") + (j.detail ? ` (${j.detail})` : "")); if (r.status === 409) setStep(2); return; }
+      window.scrollTo(0, 0);
+      setDone(true);
+    } catch {
+      setBookErr("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   };
   return (
     <>
@@ -154,39 +217,39 @@ export default function BookACall() {
             </div>
             <div className="content-stretch flex flex-col h-[30px] items-start pt-[7px] relative shrink-0 w-[871px]">
               <p className="[word-break:break-word] font-inter font-normal leading-[22.5px] not-italic relative shrink-0 text-[#4a6358] text-[15px] whitespace-nowrap">
-                Sample availability for the booking preview.
+                {loadErr || "Pick a day and time that works for you."}
               </p>
             </div>
             <div className="content-stretch flex gap-[30px] h-[388.5px] items-start pt-[18px] relative shrink-0 w-full">
               <div className="content-stretch flex flex-[601_0_0] flex-col h-full items-start min-w-px relative">
                 <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
-                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                  <div onClick={() => !isCurrent && go(-1)} className={`bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px] ${isCurrent ? "opacity-40" : "cursor-pointer"}`}>
                     <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[#255948] text-[22px] w-[8px]">
                       ‹
                     </p>
                   </div>
                   <div className="content-stretch flex flex-col items-start relative shrink-0">
                     <p className="[word-break:break-word] font-inter font-bold leading-[24px] not-italic relative shrink-0 text-[#142b22] text-[16px] whitespace-nowrap">
-                      December 2026
+                      {monthLabel}
                     </p>
                   </div>
-                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                  <div onClick={() => !!canNext && go(1)} className={`bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px] ${!canNext ? "opacity-40" : "cursor-pointer"}`}>
                     <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[22px] text-[color:var(--seafoam,#5eaf8e)] w-[8px]">
                       ›
                     </p>
                   </div>
                 </div>
                 <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
-                  <Grid day={day} setDay={setDay} />
+                  <Grid year={ym.y} month={ym.m} day={day} setDay={setDay} avail={avail} />
                 </div>
                 <div className="content-stretch flex flex-col h-[62px] items-start pt-[20px] relative shrink-0 w-[601px]">
                   <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4a6358] text-[0px] whitespace-nowrap">
                     <p className="leading-[21px] mb-0 text-[14px]">Time zone</p>
-                    <p className="font-inter font-normal leading-[21px] text-[14px]">India Standard Time (UTC+05:30)</p>
+                    <p className="font-inter font-normal leading-[21px] text-[14px]">{tzLabel}</p>
                   </div>
                 </div>
               </div>
-              <Slots day={day} slot={null} onPick={(i) => { setSlot(i); setStep(2); }} />
+              <Slots label={dateLabel} times={times} loading={loading} slot={null} onPick={(i) => { setSlot(i); setStep(2); }} />
             </div>
           </div>
         </div>
@@ -265,33 +328,33 @@ export default function BookACall() {
             <div className="content-stretch flex gap-[30px] h-[402.688px] items-start pt-[18px] relative shrink-0 w-full">
               <div className="content-stretch flex flex-[601_0_0] flex-col h-full items-start min-w-px relative">
                 <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
-                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                  <div onClick={() => !isCurrent && go(-1)} className={`bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px] ${isCurrent ? "opacity-40" : "cursor-pointer"}`}>
                     <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[22px] text-[color:var(--seafoam,#5eaf8e)] w-[8px]">
                       ‹
                     </p>
                   </div>
                   <div className="content-stretch flex flex-col items-start relative shrink-0">
                     <p className="[word-break:break-word] font-inter font-bold leading-[24px] not-italic relative shrink-0 text-[#142b22] text-[16px] whitespace-nowrap">
-                      December 2026
+                      {monthLabel}
                     </p>
                   </div>
-                  <div className="bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px]">
+                  <div onClick={() => !!canNext && go(1)} className={`bg-[#eaf3ec] grid grid-cols-[_37px] grid-rows-[_37px] relative rounded-[18.5px] shrink-0 size-[37px] ${!canNext ? "opacity-40" : "cursor-pointer"}`}>
                     <p className="[word-break:break-word] col-1 font-inter font-normal justify-self-center leading-[33px] not-italic relative row-1 self-stretch shrink-0 text-[22px] text-[color:var(--seafoam,#5eaf8e)] w-[8px]">
                       ›
                     </p>
                   </div>
                 </div>
                 <div className="content-stretch flex flex-col items-start pt-[13px] relative shrink-0 w-full">
-                  <Grid day={day} setDay={(d) => { setDay(d); setSlot(null); setStep(1); }} />
+                  <Grid year={ym.y} month={ym.m} day={day} setDay={(d) => { setDay(d); setSlot(null); setStep(1); }} avail={avail} />
                 </div>
                 <div className="content-stretch flex flex-col h-[62px] items-start pt-[20px] relative shrink-0 w-[601px]">
                   <div className="[word-break:break-word] font-inter font-bold leading-[0] not-italic relative shrink-0 text-[#4a6358] text-[0px] whitespace-nowrap">
                     <p className="leading-[21px] mb-0 text-[14px]">Time zone</p>
-                    <p className="font-inter font-normal leading-[21px] text-[14px]">India Standard Time (UTC+05:30)</p>
+                    <p className="font-inter font-normal leading-[21px] text-[14px]">{tzLabel}</p>
                   </div>
                 </div>
               </div>
-              <Slots day={day} slot={slot} onPick={setSlot} onContinue={() => setStep(3)} />
+              <Slots label={dateLabel} times={times} loading={loading} slot={slot} onPick={setSlot} onContinue={() => setStep(3)} />
             </div>
           </div>
         </div>
@@ -427,11 +490,11 @@ export default function BookACall() {
                   ← Change time
                 </p>
               </button>
-              <HyClinicsButton variant="black" onClick={submit}>Schedule meeting</HyClinicsButton>
+              <HyClinicsButton variant="black" onClick={submit} disabled={busy}>{busy ? "Scheduling…" : "Schedule meeting"}</HyClinicsButton>
             </div>
             <div className="content-stretch flex flex-col h-[33px] items-start pt-[13px] relative shrink-0 w-[871px]">
               <p className="[word-break:break-word] font-inter font-normal leading-[19.5px] not-italic relative shrink-0 text-[#4a6358] text-[13px] whitespace-nowrap">
-                Booking preview · sample availability
+                {bookErr || "All times shown in US Eastern Time"}
               </p>
             </div>
           </div>
@@ -444,7 +507,7 @@ export default function BookACall() {
           variant="booking"
           title="Congratulations!"
           subtitle="Your meeting is scheduled."
-          detail={{ title: `Discovery call · ${WD_FULL[wdIndex(day)]}, December ${day}, 2026`, sub: `${range} · Video call` }}
+          detail={{ title: `Discovery call · ${fullDate}`, sub: `${range} · Video call` }}
           note="Check your email for the meeting link and any updates before your call."
           onClose={() => { setDone(false); router.push("/"); }}
         />

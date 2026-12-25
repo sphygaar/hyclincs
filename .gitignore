@@ -2,5 +2,6 @@ node_modules
 .next
 *.tsbuildinfo
 next-env.d.ts
-commit-and-push.sh
 
+# env files (API tokens live here - never commit)
+.env*

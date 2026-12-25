@@ -79,6 +79,9 @@ export default function Page() {
                   <a href="mailto:amy@hygaar.com" className="[word-break:break-word] font-inter font-bold leading-[22.05px] not-italic relative shrink-0 text-[15px] text-[color:var(--seafoam,#5eaf8e)] whitespace-nowrap">
                     amy@hygaar.com
                   </a>
+                  <a href="tel:+18132610282" className="[word-break:break-word] mt-[6px] font-inter font-bold leading-[22.05px] not-italic relative shrink-0 text-[15px] text-[color:var(--seafoam,#5eaf8e)] whitespace-nowrap">
+                    +1 (813) 261-0282
+                  </a>
                 </div>
               </div>
             </div>
