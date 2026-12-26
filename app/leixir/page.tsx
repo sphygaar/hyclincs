@@ -1,3 +1,4 @@
+import LeixirMobile from "@/components/mobile/pages/LeixirMobile";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icons";
@@ -39,7 +40,7 @@ const faqs = [
   ["Who approves social posts?", "You do. Nothing goes live without your approval. Once approved, posts publish automatically on Instagram and Facebook."],
 ];
 
-export default function LeixirPage() {
+function LeixirPageDesktop() {
   return (
     <div className="w-full bg-white font-inter text-[#0f1a16]">
       {/* Header */}
@@ -197,5 +198,14 @@ export default function LeixirPage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function LeixirPage() {
+  return (
+    <>
+      <div className="hidden lg:block"><LeixirPageDesktop /></div>
+      <LeixirMobile />
+    </>
   );
 }

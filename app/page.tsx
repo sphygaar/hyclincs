@@ -1,3 +1,4 @@
+import HomeMobile from "@/components/mobile/pages/HomeMobile";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { NavPill } from "@/components/SiteNav";
@@ -2896,8 +2897,16 @@ function Homepage() {
       <ComparisonMotion sectionId="hyclinics-difference" />
     </div>;
 }
-export default function Page() {
+function PageDesktop() {
   return <div className="w-full">
       <Homepage />
     </div>;
+}
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <HomeMobile />
+    </>
+  );
 }

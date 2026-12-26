@@ -1,4 +1,5 @@
 "use client";
+import BookMobile from "@/components/mobile/pages/BookMobile";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -77,7 +78,7 @@ function Slots({ label, times, loading, slot, onPick, onContinue }: { label: str
   );
 }
 
-export default function BookACall() {
+function BookACallDesktop() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [now, setNow] = useState<Date | null>(null);
@@ -512,6 +513,15 @@ export default function BookACall() {
           onClose={() => { setDone(false); router.push("/"); }}
         />
       )}
+    </>
+  );
+}
+
+export default function BookACall() {
+  return (
+    <>
+      <div className="hidden lg:block"><BookACallDesktop /></div>
+      <BookMobile />
     </>
   );
 }

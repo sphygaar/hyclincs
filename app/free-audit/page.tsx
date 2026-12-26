@@ -1,4 +1,5 @@
 "use client";
+import FreeAuditMobile from "@/components/mobile/pages/FreeAuditMobile";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { NavPill } from "@/components/SiteNav";
@@ -11,7 +12,7 @@ const imgHyClinicsHome = "/assets/54a05553b49a26cd.svg";
 // The audit is currently offered in the USA only.
 const COUNTRIES = ["United States"];
 
-export default function FreeAudit() {
+function FreeAuditDesktop() {
   const router = useRouter();
   const [done, setDone] = useState(false);
   const [f, setF] = useState({ practice: "", website: "", city: "", state: "", postal: "", country: "United States", services: "", fullName: "", email: "", phone: "", bookCall: false });
@@ -263,5 +264,14 @@ export default function FreeAudit() {
         />
       )}
     </div>
+  );
+}
+
+export default function FreeAudit() {
+  return (
+    <>
+      <div className="hidden lg:block"><FreeAuditDesktop /></div>
+      <FreeAuditMobile />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import ServiceMobile from "@/components/mobile/pages/ServiceMobile";
 import ServiceFaq from "@/components/ServiceFaq";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
@@ -437,8 +438,16 @@ function LocalListingsVisibility() {
       </div></div>
     </div>;
 }
-export default function Page() {
+function PageDesktop() {
   return <div className="w-full">
       <LocalListingsVisibility />
     </div>;
+}
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <ServiceMobile slug="local-listings-visibility" />
+    </>
+  );
 }

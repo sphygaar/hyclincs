@@ -1,3 +1,4 @@
+import FaqMobile from "@/components/mobile/pages/FaqMobile";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import FaqInteractive from "@/components/FaqInteractive";
@@ -939,9 +940,17 @@ function FaqPage() {
       </div></div>
     </div>;
 }
-export default function Page() {
+function PageDesktop() {
   return <div className="w-full">
       <FaqPage />
       <FaqInteractive />
     </div>;
+}
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <FaqMobile />
+    </>
+  );
 }

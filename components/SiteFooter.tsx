@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./SiteNav";
 import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
-const cols = [
+export const footerCols = [
   { title: "Explore", links: [["Services", "/services"], ["About Us", "/about"], ["FAQs", "/faq"], ["Free Audit", "/free-audit"], ["Leixir", "/leixir"]] },
   { title: "Services", links: [["Dental SEO", "/services/dental-seo"], ["Google Business Profile Management", "/services/google-business-profile-management"], ["Website Design & Development", "/services/website-design-development"], ["AI Search Visibility", "/services/ai-search-visibility"], ["Local Listings & Visibility", "/services/local-listings-visibility"], ["Social Media Management", "/services/social-media-management"], ["Monthly Performance Reports", "/services/monthly-performance-reports"]] },
   { title: "Specialty Marketing", links: [["Orthodontic Digital Marketing", "/specialties/orthodontic-digital-marketing"], ["Endodontist Marketing", "/specialties/endodontist-marketing"], ["Periodontist Marketing", "/specialties/periodontist-marketing"], ["Oral Surgeon Marketing", "/specialties/oral-surgeon-marketing"], ["Pediatric Dentist Marketing", "/specialties/pediatric-dentist-marketing"]] },
@@ -21,7 +21,7 @@ export default function SiteFooter() {
               <HyClinicsButton href="/contact" variant="secondary" surface="dark">Get in touch</HyClinicsButton>
             </div>
           </div>
-          {cols.map((c) => (
+          {footerCols.map((c) => (
             <div key={c.title}>
               <h3 className="font-inter text-[15px] font-medium text-white">{c.title}</h3>
               <ul className="mt-[14px] flex flex-col gap-[13px]">

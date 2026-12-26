@@ -1,0 +1,233 @@
+{
+ "dental-seo": {
+  "title": "Dental SEO",
+  "sub": "Help nearby patients find your practice on Google when they search for the treatments you offer.",
+  "included": [
+   [
+    "Local keyword research",
+    "Map the searches people use to find treatment in your area, from general dental care to the procedures your practice offers."
+   ],
+   [
+    "Treatment page optimization",
+    "Improve page titles, headings and internal links. Make treatment information and the next step easy to find."
+   ],
+   [
+    "Technical SEO checks",
+    "Review crawlability, indexability and page performance. Prioritize issues that make pages harder to discover or use."
+   ]
+  ],
+  "steps": [
+   [
+    "Set the baseline",
+    "Review local search visibility, priority treatments and competing practices."
+   ],
+   [
+    "Improve priority pages",
+    "Make the highest-priority pages clearer, easier to navigate and better aligned with relevant searches."
+   ],
+   [
+    "Track progress",
+    "Review search and Maps visibility over time and use the findings to plan the next round of improvements."
+   ]
+  ],
+  "track": "Search rankings and the visibility of priority treatment pages."
+ },
+ "google-business-profile-management": {
+  "title": "Google Business Profile Management",
+  "sub": "Make it easy for patients to find, contact and visit your practice through Google Search and Google Maps.",
+  "included": [
+   [
+    "Profile setup and optimization",
+    "Review categories, services, hours, contact details and links so the listing reflects how your practice operates."
+   ],
+   [
+    "4 Google posts per month",
+    "Plan short updates around treatments, practice news and useful information for patients."
+   ],
+   [
+    "Fresh practice photos",
+    "Refresh the profile with approved images of your practice and team so patients know what to expect."
+   ]
+  ],
+  "steps": [
+   [
+    "Review your profile",
+    "Check ownership, business details, listing completeness and any obvious gaps."
+   ],
+   [
+    "Update the essentials",
+    "Organize services, add approved photos and make calling, visiting or booking easier."
+   ],
+   [
+    "Keep it current",
+    "Publish four updates per month and review listing details when your hours or services change."
+   ]
+  ],
+  "track": "Profile completeness, listing activity and local Maps visibility."
+ },
+ "website-design-development": {
+  "title": "Website Design & Development",
+  "sub": "We build or improve your website so patients can explore treatments and book appointments with ease.",
+  "included": [
+   [
+    "Mobile-friendly design",
+    "Set a clear page structure with readable text, straightforward navigation and prominent contact options on smaller screens."
+   ],
+   [
+    "Treatment and contact pages",
+    "Give priority treatments their own space. Help visitors understand what you offer, where you are and how to reach your team."
+   ],
+   [
+    "Appointment booking and inquiries",
+    "Place relevant booking and inquiry options where patients can find them while exploring the site."
+   ]
+  ],
+  "steps": [
+   [
+    "Plan the pages",
+    "Review your existing site, priority treatments and the paths patients take before booking."
+   ],
+   [
+    "Design and build",
+    "Build or improve the agreed pages and share them with you for review."
+   ],
+   [
+    "Check before launch",
+    "Review mobile layouts, links and inquiry paths before the work goes live."
+   ]
+  ],
+  "track": "Website performance and the paths people use to contact your practice."
+ },
+ "ai-search-visibility": {
+  "title": "AI Search Visibility",
+  "sub": "Help patients discover your practice when they ask ChatGPT, Gemini or Claude for dental recommendations.",
+  "included": [
+   [
+    "AI visibility assessment",
+    "Review representative patient questions and record whether your practice appears in responses."
+   ],
+   [
+    "Content optimization for AI search",
+    "Clarify treatments, locations and practice details in site content so those facts are easier to interpret."
+   ],
+   [
+    "Practice mention tracking",
+    "Track mentions across a set of relevant questions and use what you find to guide content updates."
+   ]
+  ],
+  "steps": [
+   [
+    "Check relevant questions",
+    "Start with the treatments and locations potential patients are likely to ask about."
+   ],
+   [
+    "Improve source information",
+    "Review pages and public listings for clear, consistent facts about your practice."
+   ],
+   [
+    "Recheck mentions",
+    "Repeat selected queries and report what changed over time."
+   ]
+  ],
+  "track": "Practice mentions across representative AI-assisted searches."
+ },
+ "local-listings-visibility": {
+  "title": "Local Listings & Visibility",
+  "sub": "Keep your practice information accurate and consistent across online directories and local listings.",
+  "included": [
+   [
+    "Directory listing updates",
+    "Review relevant directory profiles and update outdated descriptions, contact links and practice details."
+   ],
+   [
+    "Contact information checks",
+    "Compare your practice name, address, phone number and opening hours across the listings patients use."
+   ],
+   [
+    "Local link building",
+    "Identify relevant local directories and community sites where a useful practice listing or link could belong."
+   ]
+  ],
+  "steps": [
+   [
+    "Audit current listings",
+    "Check where your practice already appears and record inconsistencies."
+   ],
+   [
+    "Correct inaccurate details",
+    "Update listings where possible and flag any access or ownership issues that need your input."
+   ],
+   [
+    "Maintain consistency",
+    "Review priority listings when your address, hours, contact details or services change."
+   ]
+  ],
+  "track": "Directory accuracy, contact details and relevant local links."
+ },
+ "social-media-management": {
+  "title": "Social Media Management",
+  "sub": "Give patients a chance to get to know your team, your treatments and your practice before their first visit.",
+  "included": [
+   [
+    "Content planning and creation",
+    "Build a plan around the people, treatments and useful patient questions that reflect your practice."
+   ],
+   [
+    "Social media posts and videos",
+    "Create a mix of posts and short videos, from team introductions to treatment explainers and check-up reminders."
+   ],
+   [
+    "Content approval and publishing",
+    "Share content for your review. Publish only once your practice approves the material."
+   ]
+  ],
+  "steps": [
+   [
+    "Plan the month",
+    "Agree on themes, what you’d like to highlight and which assets you can share."
+   ],
+   [
+    "Create and review",
+    "Draft the posts and videos and give your team a chance to check them before publication."
+   ],
+   [
+    "Publish and review",
+    "Publish approved content and review reach, saves and follower growth in the monthly report."
+   ]
+  ],
+  "track": "Post reach, saves and follower growth."
+ },
+ "monthly-performance-reports": {
+  "title": "Monthly Performance Reports",
+  "sub": "See how your practice is performing online, what’s improving and where there’s room to grow.",
+  "included": [
+   [
+    "Google Search and Maps rankings",
+    "Review your practice’s visibility for key local searches and compare movement with the starting point."
+   ],
+   [
+    "AI visibility and competitor insights",
+    "Track selected mentions and review how your practice compares with nearby competitors across priority searches."
+   ],
+   [
+    "Website and social media performance",
+    "Bring website activity and social figures into a single view with context on what to pay attention to."
+   ]
+  ],
+  "steps": [
+   [
+    "Create your starting report",
+    "Record current rankings and the other indicators that matter to your practice."
+   ],
+   [
+    "Review movement monthly",
+    "Summarize Search, Maps, AI and social performance using the same measures where possible."
+   ],
+   [
+    "Prioritize the next steps",
+    "Use the report to agree where to focus and what to check next month."
+   ]
+  ],
+  "track": "Rankings, practice mentions, website activity and Instagram engagement."
+ }
+}

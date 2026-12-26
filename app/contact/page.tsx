@@ -1,3 +1,4 @@
+import ContactMobile from "@/components/mobile/pages/ContactMobile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NavPill } from "@/components/SiteNav";
@@ -7,7 +8,7 @@ import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
 
 export const metadata: Metadata = { title: "Get in touch | HyClinics" };
 
-export default function Page() {
+function PageDesktop() {
   return (
     <div className="bg-white content-stretch flex flex-col items-start relative min-h-[100vh] w-full">
 <div className="content-stretch flex flex-col items-start pb-[58px] pt-[21px] px-[96px] relative shrink-0 w-full" style={{
@@ -151,5 +152,14 @@ export default function Page() {
       </div>
       <SiteFooter />
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <ContactMobile />
+    </>
   );
 }

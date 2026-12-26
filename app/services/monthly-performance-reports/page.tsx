@@ -1,3 +1,4 @@
+import ServiceMobile from "@/components/mobile/pages/ServiceMobile";
 import ServiceFaq from "@/components/ServiceFaq";
 import { Icon } from "@/components/Icons";
 import Link from "next/link";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 const included = [["Google Search and Maps rankings", "Review your practice’s visibility for key local searches and compare movement with the starting point."], ["AI visibility and competitor insights", "Track selected mentions and review how your practice compares with nearby competitors across priority searches."], ["Website and social media performance", "Bring website activity and social figures into a single view with context on what to pay attention to."]];
 const steps = [["Create your starting report", "Record current rankings and the other indicators that matter to your practice."], ["Review movement monthly", "Summarize Search, Maps, AI and social performance using the same measures where possible."], ["Prioritize the next steps", "Use the report to agree where to focus and what to check next month."]];
-export default function Page() {
+function PageDesktop() {
   return <div className="w-full bg-white">
       <header className="hy-hero w-full">
         <div className="mx-auto w-full max-w-[1441px] pb-[67px]">
@@ -72,4 +73,12 @@ export default function Page() {
       <CtaCard />
       <SiteFooter />
     </div>;
+}
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <ServiceMobile slug="monthly-performance-reports" />
+    </>
+  );
 }

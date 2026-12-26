@@ -1,5 +1,6 @@
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
+import LegalMobile from "./mobile/pages/LegalMobile";
 
 type Block = { k: "p" | "ul"; v: string | string[] };
 type Sec = { title: string; blocks: Block[]; sub: boolean };
@@ -26,7 +27,7 @@ const parts = (t: string): [string, string] => {
   return m ? [m[1].padStart(2, "0"), m[2]] : ["", t];
 };
 
-export default function LegalPage({ doc }: { doc: LegalDoc }) {
+function LegalDesktop({ doc }: { doc: LegalDoc }) {
   const toc = doc.secs.filter((s) => !s.sub);
   return (
     <div className="w-full bg-white">
@@ -87,5 +88,14 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+export default function LegalPage({ doc }: { doc: LegalDoc }) {
+  return (
+    <>
+      <div className="hidden lg:block"><LegalDesktop doc={doc} /></div>
+      <LegalMobile doc={doc} />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import ServicesMobile from "@/components/mobile/pages/ServicesMobile";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { NavPill } from "@/components/SiteNav";
@@ -1684,8 +1685,16 @@ function ServicesPage() {
       </div></div>
     </div>;
 }
-export default function Page() {
+function PageDesktop() {
   return <div className="w-full">
       <ServicesPage />
     </div>;
+}
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <ServicesMobile />
+    </>
+  );
 }

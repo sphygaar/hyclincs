@@ -79,3 +79,21 @@ export async function bookInvitee(p: {
   const out = await cal("/invitees", { method: "POST", body: JSON.stringify(body) });
   return out.resource;
 }
+
+/** Earliest bookable instant: 00:00 US Eastern tomorrow (so nobody can book "today"). Change MIN_DAYS_AHEAD to adjust. */
+const MIN_DAYS_AHEAD = Number(process.env.CALENDLY_MIN_DAYS_AHEAD ?? 1);
+export function earliestBookable(now = new Date()): Date {
+  const fmt = (d: Date) =>
+    Object.fromEntries(
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" })
+        .formatToParts(d).map((p) => [p.type, Number(p.value)])
+    ) as Record<string, number>;
+  const t = fmt(now);
+  // midnight ET of the target day, found by trying the two possible UTC offsets (EST 5h / EDT 4h)
+  for (const off of [5, 4]) {
+    const g = new Date(Date.UTC(t.year, t.month - 1, t.day + MIN_DAYS_AHEAD, off, 0, 0));
+    const f2 = fmt(g);
+    if (f2.hour === 0) return g;
+  }
+  return new Date(Date.UTC(t.year, t.month - 1, t.day + MIN_DAYS_AHEAD, 5, 0, 0));
+}

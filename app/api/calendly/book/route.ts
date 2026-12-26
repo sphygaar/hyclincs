@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { bookInvitee, CalendlyError } from "@/lib/calendly";
+import { bookInvitee, earliestBookable, CalendlyError } from "@/lib/calendly";
 
 
 // POST /api/calendly/book  { start, first, last, email, timezone, notes }
@@ -8,6 +8,9 @@ export async function POST(req: Request) {
   const ok = (s: unknown, max = 200) => typeof s === "string" && s.length > 0 && s.length <= max;
   if (!b || !ok(b.start, 40) || !ok(b.first, 100) || !ok(b.email, 200) || !/^\S+@\S+\.\S+$/.test(b.email) || !ok(b.timezone, 64) || Number.isNaN(Date.parse(b.start))) {
     return NextResponse.json({ error: "Please check your details and try again." }, { status: 400 });
+  }
+  if (new Date(b.start) < earliestBookable()) {
+    return NextResponse.json({ error: "That time is no longer available. Please pick another slot." }, { status: 409 });
   }
   try {
     const inv = await bookInvitee({

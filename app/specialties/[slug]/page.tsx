@@ -1,3 +1,4 @@
+import SpecialtyMobile from "@/components/mobile/pages/SpecialtyMobile";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -28,7 +29,7 @@ export async function generateMetadata({
     title: s ? `${s.eyebrow} | HyClinics` : "HyClinics"
   };
 }
-export default async function SpecialtyPage({
+async function SpecialtyDesktop({
   params
 }: {
   params: Promise<{
@@ -113,4 +114,17 @@ export default async function SpecialtyPage({
       </section>
       <SiteFooter />
     </div>;
+}
+export default async function SpecialtyRoute(props: {
+  params: Promise<{
+    slug: string;
+  }>;
+}) {
+  const { slug } = await props.params;
+  const s = specialties.find(x => x.slug === slug);
+  if (!s) notFound();
+  return <>
+      <div className="hidden lg:block">{await SpecialtyDesktop(props)}</div>
+      <SpecialtyMobile s={s} />
+    </>;
 }

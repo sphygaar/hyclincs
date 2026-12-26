@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { availableTimes, CalendlyError } from "@/lib/calendly";
+import { availableTimes, earliestBookable, CalendlyError } from "@/lib/calendly";
 
 
 // GET /api/calendly/availability?month=YYYY-MM  ->  { slots: ["2026-12-28T14:00:00Z", ...] }
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   // Pad a day each side so every local calendar day is covered whatever the visitor's timezone.
   const from = new Date(Date.UTC(y, mo, 1) - 86400000);
   const to = new Date(Date.UTC(y, mo + 1, 1) + 86400000);
-  const earliest = new Date(Date.now() + 60000);
+  const earliest = earliestBookable();
   const start = from > earliest ? from : earliest;
   if (to <= start) return NextResponse.json({ slots: [] });
   try {

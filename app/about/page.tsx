@@ -1,3 +1,4 @@
+import AboutMobile from "@/components/mobile/pages/AboutMobile";
 import Link from "next/link";
 import { NavPill } from "@/components/SiteNav";
 import HyClinicsButton from "@/components/hyclinics-button/HyClinicsButton";
@@ -595,8 +596,16 @@ function AboutUs() {
       </div></div>
     </div>;
 }
-export default function Page() {
+function PageDesktop() {
   return <div className="w-full">
       <AboutUs />
     </div>;
+}
+export default function Page() {
+  return (
+    <>
+      <div className="hidden lg:block"><PageDesktop /></div>
+      <AboutMobile />
+    </>
+  );
 }
