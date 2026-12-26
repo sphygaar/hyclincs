@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import MobileNav from "@/components/mobile/MobileNav";
 import MFaq from "@/components/mobile/MFaq";
 import { MBtn, MPage, MobileFooter } from "@/components/mobile/ui";
@@ -30,16 +31,16 @@ export default function HomeMobile() {
 <section style={{ background: "#f3f8f5", padding: "24px 0 56px" }}>
 <div style={{ display: "flex", gap: "14px", overflowX: "auto", padding: "0 20px", scrollSnapType: "x mandatory" }}>
 <div style={{ flex: "0 0 250px", scrollSnapAlign: "start", background: "#fff", borderRadius: "20px", padding: "8px 8px 18px", boxShadow: "0 8px 24px rgba(20,43,34,.08)" }}>
-<img src="/assets/m/search.jpg" alt="" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} loading="lazy" />
+<Image src="/assets/5ce926083dff1c6b.png" alt="" width={760} height={504} sizes="(min-width: 680px) 640px, 100vw" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} />
 <div style={{ padding: "14px 10px 0" }}><div style={{ fontFamily: "var(--font-manrope)", fontWeight: "700", fontSize: "20px", letterSpacing: "-.02em" }}>Google Search</div><p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#465b50" }}>Patients may compare nearby clinics and read reviews before choosing a dentist.</p></div></div>
 <div style={{ flex: "0 0 250px", scrollSnapAlign: "start", background: "#fff", borderRadius: "20px", padding: "8px 8px 18px", boxShadow: "0 8px 24px rgba(20,43,34,.08)" }}>
-<img src="/assets/m/ai.jpg" alt="" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} loading="lazy" />
+<Image src="/assets/a92462301e62f976.png" alt="" width={1280} height={1229} sizes="(min-width: 680px) 640px, 100vw" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} />
 <div style={{ padding: "14px 10px 0" }}><div style={{ fontFamily: "var(--font-manrope)", fontWeight: "700", fontSize: "20px", letterSpacing: "-.02em" }}>AI Tools</div><p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#465b50" }}>Patients may ask tools like ChatGPT to recommend a dental clinic nearby.</p></div></div>
 <div style={{ flex: "0 0 250px", scrollSnapAlign: "start", background: "#fff", borderRadius: "20px", padding: "8px 8px 18px", boxShadow: "0 8px 24px rgba(20,43,34,.08)" }}>
-<img src="/assets/m/maps.jpg" alt="" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} loading="lazy" />
+<Image src="/assets/1119ce6946416e39.png" alt="" width={1122} height={1402} sizes="(min-width: 680px) 640px, 100vw" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} />
 <div style={{ padding: "14px 10px 0" }}><div style={{ fontFamily: "var(--font-manrope)", fontWeight: "700", fontSize: "20px", letterSpacing: "-.02em" }}>Google Maps</div><p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#465b50" }}>Families may look for a nearby pediatric dentist and check how to get there.</p></div></div>
 <div style={{ flex: "0 0 250px", scrollSnapAlign: "start", background: "#fff", borderRadius: "20px", padding: "8px 8px 18px", boxShadow: "0 8px 24px rgba(20,43,34,.08)" }}>
-<img src="/assets/m/social.jpg" alt="" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} loading="lazy" />
+<Image src="/assets/11920c6148107820.png" alt="" width={1254} height={1254} sizes="(min-width: 680px) 640px, 100vw" style={{ display: "block", width: "100%", height: "170px", objectFit: "cover", borderRadius: "14px" }} />
 <div style={{ padding: "14px 10px 0" }}><div style={{ fontFamily: "var(--font-manrope)", fontWeight: "700", fontSize: "20px", letterSpacing: "-.02em" }}>Social Media</div><p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.5", color: "#465b50" }}>Patients may browse cosmetic dentistry posts to see treatment results.</p></div></div>
 </div>
 <div style={{ display: "flex", justifyContent: "center", gap: "6px", marginTop: "18px" }}><span style={{ width: "22px", height: "6px", borderRadius: "3px", background: "#255948" }}></span><span style={{ width: "6px", height: "6px", borderRadius: "3px", background: "#b7d3c4" }}></span><span style={{ width: "6px", height: "6px", borderRadius: "3px", background: "#b7d3c4" }}></span><span style={{ width: "6px", height: "6px", borderRadius: "3px", background: "#b7d3c4" }}></span></div>

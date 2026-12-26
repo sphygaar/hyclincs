@@ -1,3 +1,4 @@
+import Image from "next/image";
 import MobileNav from "@/components/mobile/MobileNav";
 import MFaq from "@/components/mobile/MFaq";
 import { HEAD, MBtn, MPage, MobileAuditCta, MobileFooter } from "@/components/mobile/ui";
@@ -15,8 +16,9 @@ export default function SpecialtyMobile({ s }: { s: Specialty }) {
         <h1 className={`m-0 ${HEAD} text-[38px] leading-[1.06] text-white`}>{s.title.join(" ")}</h1>
         {s.lead.map((p) => <p key={p} className="m-0 text-[17px] leading-[1.5] text-white">{p}</p>)}
         <div><MBtn href="/free-audit" kind="light">Free Audit</MBtn></div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={s.img} alt={s.alt} className="mt-1 block h-[240px] w-full rounded-[24px] border border-white/70 object-cover" />
+        <div className="relative mt-1 h-[240px] w-full overflow-hidden rounded-[24px] border border-white/70">
+          <Image src={s.img} alt={s.alt} fill sizes="(min-width: 680px) 640px, 100vw" className="object-cover" priority />
+        </div>
       </section>
 
       <section className="px-5 py-14">

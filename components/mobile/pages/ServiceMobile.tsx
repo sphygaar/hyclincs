@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/mobile/MobileNav";
 import MFaq from "@/components/mobile/MFaq";
@@ -6,12 +7,12 @@ import pages from "@/lib/service-pages.json";
 import faqs from "@/lib/service-faqs.json";
 
 const PHOTO: Record<string, string> = {
-  "google-business-profile-management": "/assets/m/phone_map.jpg",
-  "website-design-development": "/assets/m/practice.jpg",
-  "ai-search-visibility": "/assets/m/ai.jpg",
-  "local-listings-visibility": "/assets/m/maps.jpg",
-  "social-media-management": "/assets/m/social.jpg",
-  "monthly-performance-reports": "/assets/m/patient.jpg",
+  "google-business-profile-management": "/assets/a3d7a809f3d4427b.png",
+  "website-design-development": "/assets/f6c1b5d4463c0fd6.png",
+  "ai-search-visibility": "/assets/a92462301e62f976.png",
+  "local-listings-visibility": "/assets/1119ce6946416e39.png",
+  "social-media-management": "/assets/11920c6148107820.png",
+  "monthly-performance-reports": "/assets/b6a5660efbe3b81b.png",
 };
 
 function SearchPreview() {
@@ -50,8 +51,9 @@ export default function ServiceMobile({ slug }: { slug: keyof typeof pages }) {
         {slug === "dental-seo" ? (
           <SearchPreview />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={PHOTO[slug]} alt="" loading="lazy" className="mt-2 block h-[220px] w-full rounded-[20px] object-cover" />
+          <div className="relative mt-2 h-[220px] w-full overflow-hidden rounded-[20px]">
+            <Image src={PHOTO[slug]} alt="" fill sizes="(min-width: 680px) 640px, 100vw" className="object-cover" />
+          </div>
         )}
       </section>
 
